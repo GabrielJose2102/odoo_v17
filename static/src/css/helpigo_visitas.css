@@ -1,0 +1,1357 @@
+/* ============================================================
+   HELPIGO VISITAS - Estilos Premium (Odoo 18)
+   Plan de Visitas Kanban + Visit Form
+   ============================================================ */
+
+/* ---- Kanban Board ----------------------------------------- */
+.o_helpigo_plan_kanban .o_kanban_group {
+    background: linear-gradient(180deg, #f0f4ff 0%, #ffffff 100%);
+    border-radius: 16px;
+    box-shadow: 0 2px 12px rgba(74, 108, 247, 0.08);
+    border: 1.5px solid #e4eaf8;
+    margin: 0 6px;
+    min-width: 270px;
+}
+
+.o_helpigo_plan_kanban .o_column_title {
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #4a6cf7;
+    padding: 14px 16px 10px;
+    border-bottom: 2px solid #e4eaf8;
+}
+
+/* ---- Tarjeta de Plan ------------------------------------- */
+.hg_plan_card {
+    background: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 2px 10px rgba(30, 40, 100, 0.07);
+    border: 1px solid #eaeffc;
+    padding: 14px;
+    margin: 8px 0;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+    cursor: pointer;
+}
+
+.hg_plan_card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 28px rgba(74, 108, 247, 0.18);
+    border-color: #4a6cf7;
+}
+
+/* Header: avatar + info */
+.hg_plan_card_header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.hg_plan_avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2.5px solid #4a6cf7;
+    box-shadow: 0 0 0 3px rgba(74, 108, 247, 0.12);
+    flex-shrink: 0;
+}
+
+.hg_plan_info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    overflow: hidden;
+}
+
+.hg_plan_partner {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: #1a1f4b;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 165px;
+}
+
+.hg_plan_user {
+    font-size: 0.78rem;
+    color: #6b7eb8;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* Stats row */
+.hg_plan_stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
+}
+
+.hg_stat_pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.hg_pill_visits {
+    background: rgba(74, 108, 247, 0.1);
+    color: #4a6cf7;
+}
+
+.hg_pill_state.hg_state_completed {
+    background: rgba(34, 197, 94, 0.12);
+    color: #15803d;
+}
+
+.hg_pill_state.hg_state_in_progress {
+    background: rgba(245, 158, 11, 0.12);
+    color: #b45309;
+}
+
+.hg_pill_state.hg_state_pending {
+    background: rgba(107, 114, 128, 0.1);
+    color: #4b5563;
+}
+
+.hg_pill_novisit {
+    background: rgba(239, 68, 68, 0.08);
+    color: #b91c1c;
+}
+
+/* Ultima visita */
+.hg_plan_last_visit {
+    font-size: 0.75rem;
+    color: #8898cc;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.hg_plan_last_visit span {
+    color: #4a6cf7;
+    font-weight: 600;
+}
+
+/* Footer */
+.hg_plan_footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid #eaeffc;
+    padding-top: 10px;
+    margin-top: 4px;
+}
+
+.hg_plan_seq {
+    font-size: 0.74rem;
+    color: #9aa5c8;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.hg_btn_see_visits {
+    background: linear-gradient(135deg, #4a6cf7 0%, #7c3aed 100%);
+    color: #fff !important;
+    border: none;
+    border-radius: 8px;
+    padding: 4px 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    transition: opacity 0.15s, transform 0.15s;
+    box-shadow: 0 2px 8px rgba(74, 108, 247, 0.25);
+}
+
+.hg_btn_see_visits:hover {
+    opacity: 0.88;
+    transform: scale(1.04);
+}
+
+/* ---- Vista Lista de Visitas ejecutadas ------------------- */
+.o_list_table td.hg_state_completed { color: #15803d; font-weight: 600; }
+.o_list_table td.hg_state_in_progress { color: #b45309; font-weight: 600; }
+
+/* ---- Kanban Visit (Visitas ejecutadas) ------------------- */
+.o_helpigo_visit_kanban .o_kanban_group {
+    border-radius: 16px;
+    border: 1.5px solid #e4eaf8;
+    background: #f8faff;
+    min-width: 260px;
+}
+
+.hg_visit_card {
+    background: #fff;
+    border-radius: 12px;
+    border: 1px solid #eaeffc;
+    padding: 14px;
+    margin: 8px 0;
+    box-shadow: 0 2px 8px rgba(30, 40, 100, 0.06);
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.hg_visit_card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 22px rgba(74, 108, 247, 0.15);
+}
+
+.hg_visit_ref {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #4a6cf7;
+    margin-bottom: 6px;
+}
+
+.hg_visit_partner {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #1a1f4b;
+    margin-bottom: 4px;
+}
+
+.hg_visit_meta {
+    font-size: 0.76rem;
+    color: #8898cc;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 10px;
+}
+
+.hg_visit_badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.hg_badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 600;
+}
+
+.hg_badge_survey   { background: #ede9fe; color: #6d28d9; }
+.hg_badge_inv      { background: #dcfce7; color: #15803d; }
+.hg_badge_comp     { background: #fff7ed; color: #b45309; }
+.hg_badge_shelf    { background: #fce7f3; color: #be185d; }
+
+/* Badges de ubicación vs cliente */
+.hg_badge_at_partner {
+    background: #ecfdf5;
+    color: #047857;
+    border: 1px solid #a7f3d0;
+}
+
+.hg_badge_far_partner {
+    background: #fff7ed;
+    color: #c2410c;
+    border: 1px solid #fed7aa;
+    font-weight: 700;
+}
+
+.hg_badge_gps {
+    background: #e0f2fe;
+    color: #0369a1;
+    border: 1px solid #bae6fd;
+}
+
+/* Badges comerciales de Pedido y Cobro (Zona de resultado comercial) */
+.hg_badge_sale {
+    background: #ecfdf5;
+    color: #047857;
+    border: 1px solid #6ee7b7;
+    border-radius: 6px;
+    padding: 3px 8px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    width: 100%;
+    justify-content: center;
+    margin-top: 4px;
+    letter-spacing: 0.01em;
+}
+
+.hg_badge_payment {
+    background: #eff6ff;
+    color: #1d4ed8;
+    border: 1px solid #93c5fd;
+    border-radius: 6px;
+    padding: 3px 8px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    width: 100%;
+    justify-content: center;
+    margin-top: 4px;
+    letter-spacing: 0.01em;
+}
+
+/* Motivo de No Venta: badge rojo prominente */
+.hg_badge_no_sale {
+    background: #fef2f2;
+    color: #dc2626;
+    border: 1px solid #fca5a5;
+    border-radius: 6px;           /* más cuadrado para diferenciarlo */
+    padding: 3px 8px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    width: 100%;                  /* ocupa todo el ancho → muy visible */
+    justify-content: center;
+    margin-top: 4px;
+    letter-spacing: 0.01em;
+}
+
+/* ── Week Navigator Bar ─────────────────────────────────────── */
+.hg_week_nav_bar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    border-bottom: 1.5px solid #e4eaf8 !important;
+    background: #fff !important;
+    box-shadow: 0 2px 8px rgba(74,108,247,.07);
+    padding: 6px 16px !important;
+    flex-wrap: nowrap;
+    gap: 6px !important;
+}
+
+.hg_week_nav_bar .btn-outline-secondary {
+    border-color: #d0d8f0;
+    color: #4a6cf7;
+    border-radius: 8px;
+    padding: 3px 10px;
+    transition: all .15s;
+}
+
+.hg_week_nav_bar .btn-outline-secondary:hover {
+    background: #eef2ff;
+    border-color: #4a6cf7;
+}
+
+.hg_week_nav_bar .btn-primary {
+    background: #4a6cf7;
+    border-color: #4a6cf7;
+    border-radius: 8px;
+    padding: 3px 12px;
+    font-size: 12px;
+}
+
+/* ============================================================
+   COMPETITOR PRICE KANBAN — Premium Design
+   ============================================================ */
+
+/* Variable que se auto-adapta al modo oscuro de Odoo */
+:root              { --hg-card-bg: #ffffff; }
+.o_dark            { --hg-card-bg: #1e2235; }
+
+/* Board — sin fondo propio: Odoo gestiona el color del renderer */
+.o_hg_competitor_kanban .o_kanban_renderer {
+    padding: 20px 16px;
+}
+.o_hg_competitor_kanban .o_kanban_record {
+    width: 360px !important;
+    flex: 0 0 360px !important;
+}
+
+/* Cards */
+.hg_price_card {
+    background: var(--hg-card-bg);
+    border-radius: 20px;
+    box-shadow: 0 4px 20px rgba(74, 108, 247, 0.10);
+    border: 1.5px solid #e8eeff;
+    overflow: hidden;
+    transition: transform 0.22s cubic-bezier(.34,1.56,.64,1),
+                box-shadow 0.22s ease,
+                border-color 0.22s ease;
+    cursor: default;
+}
+
+.o_dark .hg_price_card {
+    border-color: rgba(99, 120, 220, 0.22);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.45);
+}
+
+.hg_price_card:hover {
+    transform: translateY(-6px) scale(1.012);
+    box-shadow: 0 16px 48px rgba(74, 108, 247, 0.22);
+    border-color: #4a6cf7;
+}
+
+/* Gradient header strip */
+.hg_price_card_header {
+    background: linear-gradient(135deg, #4a6cf7 0%, #6a3de8 100%);
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    position: relative;
+    min-height: 88px;
+    box-sizing: border-box;
+}
+
+/* Product avatar wrapper with zoom hint */
+.hg_price_avatar_wrap {
+    position: relative;
+    flex-shrink: 0;
+    cursor: pointer;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Product avatar: centrado, cuadrado y contenido dentro de la franja azul */
+.hg_price_avatar {
+    width: 62px;
+    height: 62px;
+    border-radius: 12px;
+    border: 2px solid rgba(255, 255, 255, 0.95);
+    object-fit: contain;
+    background: #ffffff;
+    padding: 3px;
+    display: block;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+    transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease;
+}
+
+.hg_price_avatar_wrap:hover .hg_price_avatar {
+    transform: scale(1.06);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+}
+
+/* Magnifying glass badge on hover */
+.hg_price_avatar_zoom_hint {
+    position: absolute;
+    bottom: -3px;
+    right: -3px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #1d4ed8;
+    color: #ffffff;
+    border: 2px solid #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    opacity: 0;
+    transform: scale(0.6);
+    transition: opacity 0.2s ease, transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+    pointer-events: none;
+}
+
+.hg_price_avatar_wrap:hover .hg_price_avatar_zoom_hint {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.hg_price_avatar_placeholder {
+    width: 62px;
+    height: 62px;
+    border-radius: 12px;
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    background: rgba(255, 255, 255, 0.18);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    z-index: 1;
+    font-size: 24px;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+/* Product name + week */
+.hg_price_title_block {
+    flex: 1;
+    z-index: 1;
+    min-width: 0;
+}
+
+.hg_price_product_name {
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    font-weight: 700;
+    font-size: 0.76rem;
+    color: #ffffff;
+    line-height: 1.25;
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    padding-right: 24px;
+}
+
+.hg_price_week_badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: rgba(255,255,255,0.18);
+    border-radius: 20px;
+    padding: 2px 8px;
+    font-size: 0.70rem;
+    color: rgba(255,255,255,0.9);
+    margin-top: 4px;
+    font-weight: 500;
+}
+
+/* Samples pill (top-right) */
+.hg_price_samples_pill {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    background: rgba(255,255,255,0.25);
+    border-radius: 20px;
+    padding: 2px 8px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    z-index: 1;
+}
+
+/* Card body */
+.hg_price_card_body {
+    padding: 14px 14px 14px;
+}
+
+/* Three price tiles (min/avg/max) */
+.hg_price_tiles {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.hg_price_tile {
+    border-radius: 12px;
+    padding: 8px 6px;
+    text-align: center;
+    position: relative;
+}
+
+.hg_price_tile_badge {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    font-size: 0.65rem;
+    z-index: 2;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    border: 1px solid #fff;
+}
+
+
+.hg_price_tile.min  { background: #edfbf4; border: 1px solid #b8f0d4; }
+.hg_price_tile.avg  { background: #eef2ff; border: 1px solid #c7d2fe; }
+.hg_price_tile.max  { background: #fff1f0; border: 1px solid #ffc5c2; }
+
+.hg_price_tile_label {
+    font-size: 0.60rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 3px;
+}
+.hg_price_tile.min  .hg_price_tile_label { color: #059669; }
+.hg_price_tile.avg  .hg_price_tile_label { color: #4a6cf7; }
+.hg_price_tile.max  .hg_price_tile_label { color: #ef4444; }
+
+.hg_price_tile_value {
+    font-size: 0.82rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+}
+.hg_price_tile.min  .hg_price_tile_value { color: #065f46; }
+.hg_price_tile.avg  .hg_price_tile_value { color: #3730a3; }
+.hg_price_tile.max  .hg_price_tile_value { color: #b91c1c; }
+
+/* Visual price range bar */
+.hg_price_range_wrap {
+    margin-bottom: 14px;
+}
+.hg_price_range_label {
+    font-size: 0.62rem;
+    color: #9ca3af;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+}
+.hg_price_range_track {
+    position: relative;
+    height: 8px;
+    background: linear-gradient(90deg, #d1fae5 0%, #dbeafe 50%, #fee2e2 100%);
+    border-radius: 99px;
+}
+.hg_price_range_marker {
+    position: absolute;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 16px;
+    height: 16px;
+    background: #ffffff;
+    border-radius: 50%;
+    border: 3px solid #4a6cf7;
+    box-shadow: 0 2px 6px rgba(74,108,247,0.40);
+    transition: left 0.3s ease;
+}
+
+/* Our price row */
+.hg_our_price_row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #f8faff;
+    border-radius: 12px;
+    border: 1px solid #e0e7ff;
+    padding: 9px 12px;
+}
+.o_dark .hg_our_price_row {
+    background: #2a3050 !important;
+    border-color: rgba(99, 120, 220, 0.22) !important;
+}
+.hg_our_price_label {
+    font-size: 0.70rem;
+    font-weight: 600;
+    color: #6b7280;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+.hg_our_price_value {
+    font-size: 1.05rem;
+    font-weight: 900;
+    color: #1e1b4b;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Comparison badge */
+.hg_cmp_badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    border-radius: 20px;
+    padding: 2px 8px;
+    font-size: 0.65rem;
+    font-weight: 700;
+}
+.hg_cmp_badge.cheaper  { background: #d1fae5; color: #065f46; }
+.hg_cmp_badge.pricier  { background: #fee2e2; color: #7f1d1d; }
+.hg_cmp_badge.same     { background: #e0e7ff; color: #3730a3; }
+
+/* Detail link button inside card */
+.hg_detail_btn {
+    font-size: 0.68rem !important;
+    color: #4a6cf7 !important;
+    font-weight: 600;
+    text-decoration: none !important;
+    opacity: 0.8;
+    transition: opacity .15s;
+}
+.hg_detail_btn:hover { opacity: 1; }
+
+/* ============================================================
+   MODO OSCURO — Odoo 18 pone .o_dark en el elemento <html>
+   Usamos .o_dark (sin body.) para que aplique desde cualquier ancestro.
+   ============================================================ */
+
+/* ── Variables de paleta oscura ── */
+.o_dark {
+    --hg-bg-card      : #1e2235;
+    --hg-bg-card-alt  : #252a3d;
+    --hg-bg-tile      : #2a3050;
+    --hg-border       : rgba(99, 120, 220, 0.22);
+    --hg-text-primary : #e2e8ff;
+    --hg-text-muted   : #8892b0;
+    --hg-accent       : #6b8aff;
+    --hg-shadow       : rgba(0, 0, 0, 0.50);
+    --hg-gradient-col : linear-gradient(180deg, #1a1f35 0%, #13172a 100%);
+    --hg-header-grad  : linear-gradient(135deg, #3a56d4 0%, #5530c9 100%);
+}
+
+/* ── Kanban de Plan de Visitas ──────────────────────────────── */
+.o_dark .o_helpigo_plan_kanban .o_kanban_group {
+    background  : var(--hg-gradient-col) !important;
+    border-color: var(--hg-border)       !important;
+    box-shadow  : 0 2px 12px var(--hg-shadow);
+}
+
+.o_dark .o_helpigo_plan_kanban .o_column_title {
+    color       : var(--hg-accent)       !important;
+    border-bottom-color: var(--hg-border);
+}
+
+.o_dark .hg_plan_card {
+    background  : var(--hg-bg-card)      !important;
+    border-color: var(--hg-border)       !important;
+    box-shadow  : 0 2px 10px var(--hg-shadow);
+}
+.o_dark .hg_plan_card:hover {
+    box-shadow  : 0 8px 28px var(--hg-shadow);
+    border-color: var(--hg-accent)       !important;
+}
+
+.o_dark .hg_plan_name    { color: var(--hg-text-primary) !important; }
+.o_dark .hg_plan_partner { color: var(--hg-text-muted)   !important; }
+.o_dark .hg_plan_status_badge {
+    background: rgba(107, 138, 255, 0.18) !important;
+    color     : #a0b4ff                   !important;
+}
+
+/* ── Kanban de Visitas ──────────────────────────────────────── */
+.o_dark .hg_visit_card {
+    background  : var(--hg-bg-card)      !important;
+    border-color: var(--hg-border)       !important;
+    box-shadow  : 0 2px 12px var(--hg-shadow);
+}
+.o_dark .hg_visit_card:hover {
+    box-shadow  : 0 12px 36px var(--hg-shadow);
+    border-color: var(--hg-accent)       !important;
+}
+
+.o_dark .hg_visit_header      { border-bottom-color: var(--hg-border) !important; }
+.o_dark .hg_visit_partner_name { color: var(--hg-text-primary) !important; }
+.o_dark .hg_visit_meta         { color: var(--hg-text-muted)   !important; }
+.o_dark .hg_visit_footer       { border-top-color: var(--hg-border) !important; }
+
+.o_dark .hg_badge {
+    background: rgba(107, 138, 255, 0.15) !important;
+    color     : #a0b4ff                   !important;
+}
+.o_dark .hg_badge.hg_state_confirmed { background: rgba(16, 185, 129, 0.15) !important; color: #6ee7b7 !important; }
+.o_dark .hg_badge.hg_state_completed { background: rgba(16, 185, 129, 0.22) !important; color: #34d399 !important; }
+.o_dark .hg_badge.hg_state_cancelled { background: rgba(239, 68, 68, 0.18)  !important; color: #fca5a5 !important; }
+.o_dark .hg_badge.hg_state_draft     { background: rgba(148, 163, 184, 0.12) !important; color: #94a3b8 !important; }
+
+/* Badges específicos del Kanban de Visitas en Dark Mode */
+.o_dark .hg_badge_survey   { background: rgba(139, 92, 246, 0.15) !important; color: #c4b5fd !important; }
+.o_dark .hg_badge_inv      { background: rgba(16, 185, 129, 0.15) !important; color: #6ee7b7 !important; }
+.o_dark .hg_badge_comp     { background: rgba(245, 158, 11, 0.15) !important; color: #fcd34d !important; }
+.o_dark .hg_badge_shelf    { background: rgba(236, 72, 153, 0.15) !important; color: #f9a8d4 !important; }
+.o_dark .hg_badge_no_sale    { background: rgba(239, 68, 68, 0.15) !important; color: #fca5a5 !important; border-color: rgba(239, 68, 68, 0.3) !important; }
+.o_dark .hg_badge_at_partner  { background: rgba(16, 185, 129, 0.18) !important; color: #6ee7b7 !important; border-color: rgba(16, 185, 129, 0.35) !important; }
+.o_dark .hg_badge_far_partner { background: rgba(249, 115, 22, 0.18) !important; color: #fdba74 !important; border-color: rgba(249, 115, 22, 0.35) !important; }
+.o_dark .hg_badge_gps         { background: rgba(14, 165, 233, 0.18) !important; color: #7dd3fc !important; border-color: rgba(14, 165, 233, 0.35) !important; }
+.o_dark .hg_badge_sale        { background: rgba(16, 185, 129, 0.22) !important; color: #6ee7b7 !important; border-color: rgba(16, 185, 129, 0.4) !important; }
+.o_dark .hg_badge_payment     { background: rgba(59, 130, 246, 0.22) !important; color: #60a5fa !important; border-color: rgba(59, 130, 246, 0.4) !important; }
+
+
+/* ── Formulario de Visita ───────────────────────────────────── */
+.o_dark .hg_visit_form_header { background: var(--hg-header-grad) !important; }
+
+.o_dark .hg_stats_bar {
+    background  : var(--hg-bg-card-alt) !important;
+    border-color: var(--hg-border)      !important;
+}
+.o_dark .hg_stat_item  { border-right-color: var(--hg-border) !important; }
+.o_dark .hg_stat_label { color: var(--hg-text-muted)   !important; }
+.o_dark .hg_stat_value { color: var(--hg-text-primary) !important; }
+
+/* ── Week Nav Bar ───────────────────────────────────────────── */
+.o_dark .hg_week_nav_bar {
+    background        : var(--hg-bg-card-alt) !important;
+    border-bottom-color: var(--hg-border)     !important;
+}
+.o_dark .hg_week_nav_bar .btn-outline-secondary {
+    border-color: var(--hg-border) !important;
+    color       : var(--hg-accent) !important;
+}
+.o_dark .hg_week_nav_bar .btn-outline-secondary:hover {
+    background  : rgba(107, 138, 255, 0.12) !important;
+    border-color: var(--hg-accent)          !important;
+}
+.o_dark .hg_week_nav_bar .btn-primary {
+    background  : #3a56d4 !important;
+    border-color: #3a56d4 !important;
+}
+/* El chip de semana usa style inline → !important obligatorio */
+.o_dark .hg_week_nav_bar span[style*="background:#eef2ff"] {
+    background  : rgba(107, 138, 255, 0.18) !important;
+    color       : #a0b4ff                   !important;
+}
+
+/* ── Kanban Precios Competencia ─────────────────────────────── */
+
+/* Board renderer — sobrescribe nuestro gradiente claro con !important */
+.o_dark .o_hg_competitor_kanban .o_kanban_renderer {
+    background  : linear-gradient(135deg, #13172a 0%, #0f1220 100%) !important;
+}
+
+/* Card contenedor */
+.o_dark .hg_price_card {
+    background  : var(--hg-bg-card) !important;
+    border-color: var(--hg-border)  !important;
+    box-shadow  : 0 4px 20px var(--hg-shadow);
+}
+.o_dark .hg_price_card:hover {
+    box-shadow  : 0 16px 48px var(--hg-shadow);
+    border-color: var(--hg-accent)  !important;
+}
+
+/* Header mantiene gradiente (más oscuro en dark) */
+.o_dark .hg_price_card_header { background: var(--hg-header-grad) !important; }
+
+/* El ::after es el "gancho" blanco que conecta header con body */
+
+/* Tiles min / avg / max */
+.o_dark .hg_price_tile.min {
+    background  : rgba(5, 150, 105, 0.15) !important;
+    border-color: rgba(5, 150, 105, 0.30) !important;
+}
+.o_dark .hg_price_tile.avg {
+    background  : rgba(74, 108, 247, 0.15) !important;
+    border-color: rgba(74, 108, 247, 0.30) !important;
+}
+.o_dark .hg_price_tile.max {
+    background  : rgba(239, 68, 68, 0.15) !important;
+    border-color: rgba(239, 68, 68, 0.30) !important;
+}
+.o_dark .hg_price_tile.min .hg_price_tile_label { color: #6ee7b7 !important; }
+.o_dark .hg_price_tile.avg .hg_price_tile_label { color: #93c5fd !important; }
+.o_dark .hg_price_tile.max .hg_price_tile_label { color: #fca5a5 !important; }
+.o_dark .hg_price_tile.min .hg_price_tile_value { color: #34d399 !important; }
+.o_dark .hg_price_tile.avg .hg_price_tile_value { color: #60a5fa !important; }
+.o_dark .hg_price_tile.max .hg_price_tile_value { color: #f87171 !important; }
+
+/* Barra de rango */
+.o_dark .hg_price_range_label { color: #64748b !important; }
+.o_dark .hg_price_range_track {
+    background: linear-gradient(
+        90deg,
+        rgba(5,150,105,0.5) 0%,
+        rgba(74,108,247,0.5) 50%,
+        rgba(239,68,68,0.5) 100%
+    ) !important;
+}
+.o_dark .hg_price_range_marker {
+    background  : var(--hg-bg-card)  !important;
+    border-color: var(--hg-accent)   !important;
+    box-shadow  : 0 2px 6px rgba(107, 138, 255, 0.5);
+}
+
+/* Nuestro precio */
+.o_dark .hg_our_price_row {
+    background  : var(--hg-bg-tile) !important;
+    border-color: var(--hg-border)  !important;
+}
+.o_dark .hg_our_price_label { color: var(--hg-text-muted)   !important; }
+.o_dark .hg_our_price_value { color: var(--hg-text-primary) !important; }
+
+/* Badges de comparación */
+.o_dark .hg_cmp_badge.cheaper { background: rgba(5, 150, 105, 0.22) !important; color: #6ee7b7 !important; }
+.o_dark .hg_cmp_badge.pricier { background: rgba(239, 68, 68, 0.22)  !important; color: #fca5a5 !important; }
+.o_dark .hg_cmp_badge.same    { background: rgba(74, 108, 247, 0.22) !important; color: #93c5fd !important; }
+
+.o_dark .hg_detail_btn { color: #6b8aff !important; }
+
+/* ============================================================
+   SHELF ARRANGEMENT KANBAN
+   ============================================================ */
+.o_hg_shelf_kanban .o_kanban_group {
+    background: #f8faff;
+    border-radius: 16px;
+    border: 1.5px solid #e4eaf8;
+    min-width: 300px;
+}
+.o_dark .o_hg_shelf_kanban .o_kanban_group {
+    background: #1e2235;
+    border-color: rgba(99, 120, 220, 0.22);
+}
+.hg_shelf_card {
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(74, 108, 247, 0.08);
+    border: 1px solid #e4eaf8;
+    margin-bottom: 12px;
+    overflow: hidden;
+    transition: all 0.2s ease;
+}
+.o_dark .hg_shelf_card {
+    background: #282c40;
+    border-color: rgba(99, 120, 220, 0.22);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+.hg_shelf_card:hover {
+    box-shadow: 0 8px 24px rgba(74, 108, 247, 0.15);
+    border-color: #4a6cf7;
+    transform: translateY(-2px);
+}
+.hg_shelf_header {
+    padding: 12px 14px;
+    border-bottom: 1px solid #e4eaf8;
+}
+.o_dark .hg_shelf_header { border-bottom-color: rgba(99, 120, 220, 0.15); }
+.hg_shelf_partner {
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: #1a1a2e;
+}
+.o_dark .hg_shelf_partner { color: #f1f5f9; }
+.hg_shelf_meta {
+    font-size: 0.75rem;
+    color: #64748b;
+    margin-top: 4px;
+}
+.o_dark .hg_shelf_meta { color: #94a3b8; }
+.hg_shelf_photos {
+    display: flex;
+    gap: 8px;
+    padding: 12px 14px;
+    background: #fafafc;
+}
+.o_dark .hg_shelf_photos { background: #1e2235; }
+.hg_shelf_photo_col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.hg_shelf_photo_label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: #475569;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    letter-spacing: 0.05em;
+}
+.o_dark .hg_shelf_photo_label { color: #94a3b8; }
+.hg_shelf_photo_wrapper {
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+}
+.o_dark .hg_shelf_photo_wrapper { background: #0f172a; border-color: #334155; }
+.hg_shelf_photo_wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.hg_shelf_footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 14px;
+    border-top: 1px solid #e4eaf8;
+    background: #ffffff;
+}
+.o_dark .hg_shelf_footer { background: #282c40; border-top-color: rgba(99, 120, 220, 0.15); }
+.hg_shelf_user {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: #334155;
+}
+.o_dark .hg_shelf_user { color: #cbd5e1; }
+.hg_user_avatar_small {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+.hg_shelf_duration {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #4a6cf7;
+    background: rgba(74, 108, 247, 0.1);
+    padding: 3px 8px;
+    border-radius: 12px;
+}
+.o_dark .hg_shelf_duration {
+    color: #a0b4ff;
+    background: rgba(107, 138, 255, 0.15);
+}
+
+/* ═════════════════════════════════════════════════════════════════
+   LIGHTBOX MODAL FOR PRODUCT IMAGE ZOOM
+   ═════════════════════════════════════════════════════════════════ */
+.hg_lightbox_overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.22s ease;
+}
+
+.hg_lightbox_overlay.hg_lightbox_active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.hg_lightbox_backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.78);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    cursor: pointer;
+}
+
+.hg_lightbox_container {
+    position: relative;
+    z-index: 10;
+    max-width: 90vw;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transform: scale(0.92);
+    transition: transform 0.26s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.hg_lightbox_overlay.hg_lightbox_active .hg_lightbox_container {
+    transform: scale(1);
+}
+
+.hg_lightbox_close {
+    position: absolute;
+    top: -44px;
+    right: 0;
+    background: rgba(255, 255, 255, 0.22);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 22px;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.15s;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.hg_lightbox_close:hover {
+    background: rgba(255, 255, 255, 0.45);
+    transform: scale(1.1);
+}
+
+.hg_lightbox_card {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 18px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.15);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: min(520px, 90vw);
+}
+
+.hg_lightbox_img_wrap {
+    width: 100%;
+    min-height: 260px;
+    max-height: 60vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f8fafc;
+    border-radius: 14px;
+    padding: 16px;
+    overflow: hidden;
+}
+
+.hg_lightbox_img {
+    max-width: 100%;
+    max-height: 55vh;
+    object-fit: contain;
+    border-radius: 8px;
+    filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.1));
+}
+
+.hg_lightbox_caption {
+    margin-top: 14px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #1e293b;
+    text-align: center;
+    padding: 0 10px;
+    line-height: 1.35;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Dark mode for lightbox */
+.o_dark .hg_lightbox_card {
+    background: #1e293b;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.o_dark .hg_lightbox_img_wrap {
+    background: #0f172a;
+}
+
+.o_dark .hg_lightbox_caption {
+    color: #f8fafc;
+}
+
+/* ═════════════════════════════════════════════════════════════════
+   MODAL DE DETALLE DE COMPETENCIA: PANTALLA COMPLETA Y COLUMNAS
+   ═════════════════════════════════════════════════════════════════ */
+
+/* Modal amplio por defecto (96vw) para ver todas las columnas sin cortar */
+.modal-dialog:has(.hg_competitor_detail_list),
+.modal-dialog:has(.hg_competitor_detail_form),
+.modal-dialog.hg_detail_dialog_ready {
+    max-width: 96vw !important;
+    width: 96vw !important;
+    margin: 1.5vh auto !important;
+    transition: max-width 0.22s cubic-bezier(0.4, 0, 0.2, 1),
+                width 0.22s cubic-bezier(0.4, 0, 0.2, 1),
+                margin 0.22s cubic-bezier(0.4, 0, 0.2, 1),
+                height 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.modal-dialog:has(.hg_competitor_detail_list) .modal-content,
+.modal-dialog:has(.hg_competitor_detail_form) .modal-content,
+.modal-dialog.hg_detail_dialog_ready .modal-content {
+    max-height: 97vh;
+    display: flex;
+    flex-direction: column;
+    border-radius: 14px;
+    box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.45);
+    overflow: hidden;
+}
+
+.modal-dialog:has(.hg_competitor_detail_list) .modal-body,
+.modal-dialog:has(.hg_competitor_detail_form) .modal-body,
+.modal-dialog.hg_detail_dialog_ready .modal-body {
+    overflow-y: auto;
+    flex: 1 1 auto;
+    padding: 1rem 1.25rem !important;
+}
+
+/* Pantalla Completa Real al presionar el botón de maximizar */
+.modal-dialog.hg_fullscreen_modal,
+.modal-dialog.modal-fullscreen {
+    max-width: 100vw !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    margin: 0 !important;
+}
+
+.modal-dialog.hg_fullscreen_modal .modal-content,
+.modal-dialog.modal-fullscreen .modal-content {
+    height: 100vh !important;
+    max-height: 100vh !important;
+    border-radius: 0 !important;
+    border: none !important;
+}
+
+.modal-dialog.hg_fullscreen_modal .modal-body,
+.modal-dialog.modal-fullscreen .modal-body {
+    max-height: calc(100vh - 65px) !important;
+    height: calc(100vh - 65px) !important;
+}
+
+/* Botón de Maximizar / Restaurar en el header del modal */
+.hg_modal_btn_toggle_fs {
+    background: transparent;
+    border: none;
+    color: #64748b;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    margin-right: 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+}
+
+.hg_modal_btn_toggle_fs:hover {
+    background: #e2e8f0;
+    color: #0f172a;
+    transform: scale(1.08);
+}
+
+.o_dark .hg_modal_btn_toggle_fs {
+    color: #94a3b8;
+}
+
+.o_dark .hg_modal_btn_toggle_fs:hover {
+    background: #334155;
+    color: #f8fafc;
+}
+
+/* ── Ajustes de la Tabla de Detalle: Texto Completo sin '...' ── */
+.hg_competitor_detail_list,
+.hg_competitor_detail_list table,
+.hg_competitor_detail_list .o_list_table,
+.modal-dialog:has(.hg_competitor_detail_list) .o_list_table,
+.modal-dialog.hg_detail_dialog_ready .o_list_table {
+    table-layout: auto !important;
+    width: 100% !important;
+}
+
+/* Anular anchos fijos de colgroup si Odoo los inyecta */
+.hg_competitor_detail_list col,
+.modal-dialog:has(.hg_competitor_detail_list) col {
+    width: auto !important;
+}
+
+.hg_competitor_detail_list th,
+.hg_competitor_detail_list td {
+    vertical-align: middle !important;
+}
+
+/* Checkbox y Evidencia */
+.hg_competitor_detail_list th.o_list_record_selector,
+.hg_competitor_detail_list td.o_list_record_selector {
+    width: 38px !important;
+    min-width: 38px !important;
+    max-width: 38px !important;
+    text-align: center;
+}
+
+.hg_competitor_detail_list td[name="photo"],
+.hg_competitor_detail_list th[data-name="photo"] {
+    width: 65px !important;
+    min-width: 65px !important;
+    text-align: center;
+}
+
+.hg_competitor_detail_list td[name="photo"] img {
+    cursor: pointer;
+    border-radius: 6px;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.hg_competitor_detail_list td[name="photo"] img:hover {
+    transform: scale(1.12);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* Columna Marca de Competencia: Texto completo con salto de línea natural y ancho amplio */
+.hg_competitor_detail_list th[data-name="competitor_id"],
+.hg_competitor_detail_list td[name="competitor_id"],
+.hg_competitor_detail_list .hg_col_brand {
+    white-space: normal !important;
+    word-break: break-word !important;
+    overflow-wrap: break-word !important;
+    min-width: 280px !important;
+    line-height: 1.4 !important;
+    font-size: 0.88rem !important;
+    font-weight: 600 !important;
+    color: #0f172a !important;
+}
+
+.hg_competitor_detail_list td[name="competitor_id"] *,
+.hg_competitor_detail_list .hg_col_brand * {
+    white-space: normal !important;
+    word-break: break-word !important;
+    overflow-wrap: break-word !important;
+    text-overflow: clip !important;
+    overflow: visible !important;
+}
+
+.o_dark .hg_competitor_detail_list td[name="competitor_id"],
+.o_dark .hg_competitor_detail_list .hg_col_brand {
+    color: #f1f5f9 !important;
+}
+
+/* Columna Cliente / Punto de Venta: Texto completo sin cortar */
+.hg_competitor_detail_list th[data-name="partner_id"],
+.hg_competitor_detail_list td[name="partner_id"],
+.hg_competitor_detail_list .hg_col_partner {
+    white-space: normal !important;
+    word-break: break-word !important;
+    overflow-wrap: break-word !important;
+    min-width: 220px !important;
+    line-height: 1.4 !important;
+    font-size: 0.85rem !important;
+    color: #334155 !important;
+}
+
+.hg_competitor_detail_list td[name="partner_id"] *,
+.hg_competitor_detail_list .hg_col_partner * {
+    white-space: normal !important;
+    word-break: break-word !important;
+    overflow-wrap: break-word !important;
+    text-overflow: clip !important;
+    overflow: visible !important;
+}
+
+.o_dark .hg_competitor_detail_list td[name="partner_id"],
+.o_dark .hg_competitor_detail_list .hg_col_partner {
+    color: #cbd5e1 !important;
+}
+
+/* Encabezados de tabla: Que nunca se corten con '...' */
+.hg_competitor_detail_list th,
+.hg_competitor_detail_list th *,
+.hg_competitor_detail_list th span {
+    white-space: normal !important;
+    word-break: normal !important;
+    text-overflow: clip !important;
+    overflow: visible !important;
+}
+
+/* Columna Promotor */
+.hg_competitor_detail_list td[name="user_id"],
+.hg_competitor_detail_list th[data-name="user_id"] {
+    white-space: nowrap !important;
+    min-width: 140px !important;
+}
+
+/* Columna Fecha y Hora */
+.hg_competitor_detail_list td[name="visit_start_time"],
+.hg_competitor_detail_list th[data-name="visit_start_time"] {
+    white-space: nowrap !important;
+    min-width: 145px !important;
+    font-size: 0.84rem !important;
+}
+
+/* Columna Precio Encontrado destacada */
+.hg_competitor_detail_list td[name="price"],
+.hg_competitor_detail_list th[data-name="price"],
+.hg_competitor_detail_list .hg_col_price {
+    white-space: nowrap !important;
+    min-width: 125px !important;
+    font-weight: 700 !important;
+    font-size: 1.05rem !important;
+    color: #1d4ed8 !important;
+    text-align: right !important;
+}
+
+.o_dark .hg_competitor_detail_list td[name="price"],
+.o_dark .hg_competitor_detail_list .hg_col_price {
+    color: #60a5fa !important;
+}
+
+/* Columna Visita */
+.hg_competitor_detail_list td[name="visit_id"],
+.hg_competitor_detail_list th[data-name="visit_id"] {
+    white-space: nowrap !important;
+    min-width: 120px !important;
+}
+

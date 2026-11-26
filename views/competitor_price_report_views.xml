@@ -1,0 +1,411 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ════════════════════════════════════════════════════════
+         VISTA LISTA de detalle para helpigo.visit.competitor.price
+         (Se abre al hacer click en una tarjeta del Kanban)
+         ════════════════════════════════════════════════════════ -->
+    <!-- ════════════════════════════════════════════════════════
+         VISTA LISTA de detalle para helpigo.visit.competitor.price
+         (Se abre al hacer click en el botón 'Detalle')
+         ════════════════════════════════════════════════════════ -->
+    <record id="view_helpigo_visit_competitor_price_detail_list" model="ir.ui.view">
+        <field name="name">helpigo.visit.competitor.price.detail.list</field>
+        <field name="model">helpigo.visit.competitor.price</field>
+        <field name="priority">20</field>
+        <field name="arch" type="xml">
+            <tree string="Detalle de Muestras de Competencia"
+                  class="hg_competitor_detail_list"
+                  create="false" edit="false" delete="false"
+                  default_order="visit_start_time desc">
+                <field name="photo" widget="image" options="{'size': [42, 42], 'zoom': true}" string="Evidencia"/>
+                <field name="competitor_id" string="Marca Competencia" class="fw-bold text-dark hg_col_brand"/>
+                <field name="partner_id" string="Cliente / Punto de Venta" class="hg_col_partner"/>
+                <field name="user_id" string="Promotor" widget="many2one_avatar_user"/>
+                <field name="visit_start_time" string="Fecha y Hora" widget="datetime"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="price" string="Precio Encontrado (PVP)" widget="monetary" options="{'currency_field': 'currency_id'}" class="fw-bold fs-6 text-primary text-end hg_col_price"/>
+                <field name="product_id" string="Nuestro Producto" optional="hide"/>
+                <field name="visit_id" string="Visita" optional="show"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- ════════════════════════════════════════════════════════
+         VISTA FORM de detalle para helpigo.visit.competitor.price
+         ════════════════════════════════════════════════════════ -->
+    <record id="view_helpigo_visit_competitor_price_detail_form" model="ir.ui.view">
+        <field name="name">helpigo.visit.competitor.price.detail.form</field>
+        <field name="model">helpigo.visit.competitor.price</field>
+        <field name="arch" type="xml">
+            <form string="Evidencia de Precio de Competencia" class="hg_competitor_detail_form" create="false" edit="false" delete="false">
+                <sheet>
+                    <div class="row g-4">
+                        <!-- Columna Izquierda: Información de la Captura -->
+                        <div class="col-md-7">
+                            <div class="mb-3">
+                                <span class="badge text-bg-primary px-2 py-1 mb-2">Auditoría de Competencia</span>
+                                <h3 class="fw-bold text-dark mb-1">
+                                    <field name="competitor_id" readonly="1" options="{'no_open': True}"/>
+                                </h3>
+                                <div class="text-muted">
+                                    Producto de Referencia: <b><field name="product_id" readonly="1" options="{'no_open': True}"/></b>
+                                </div>
+                            </div>
+
+                            <div class="p-3 rounded-3 mb-3" style="background: #eef2ff; border: 1.5px solid #c7d2fe;">
+                                <div class="text-muted small fw-semibold text-uppercase" style="letter-spacing: .5px;">Precio Encontrado en Anaquel (PVP)</div>
+                                <div class="display-6 fw-bold text-primary">
+                                    <field name="currency_id" invisible="1"/>
+                                    <field name="price" widget="monetary" readonly="1" options="{'currency_field': 'currency_id'}"/>
+                                </div>
+                            </div>
+
+                            <group>
+                                <group string="Punto de Venta">
+                                    <field name="partner_id" readonly="1" string="Cliente"/>
+                                    <field name="visit_id" readonly="1" string="Visita Relacionada"/>
+                                </group>
+                                <group string="Auditoría">
+                                    <field name="user_id" readonly="1" widget="many2one_avatar_user" string="Promotor"/>
+                                    <field name="visit_start_time" readonly="1" string="Fecha y Hora"/>
+                                </group>
+                            </group>
+                        </div>
+
+                        <!-- Columna Derecha: Foto de Evidencia -->
+                        <div class="col-md-5 text-center">
+                            <div class="p-2 border rounded-3 bg-light">
+                                <div class="text-muted small fw-semibold mb-2">Fotografía en Anaquel</div>
+                                <field name="photo" widget="image" class="img-fluid rounded shadow-sm"
+                                       options="{'size': [350, 350], 'zoom': true}" readonly="1" nolabel="1"/>
+                            </div>
+                        </div>
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ════════════════════════════════════════════════════════
+         KANBAN VIEW — Premium design
+         Regla: solo Char/Float/Integer/Datetime en <field> del kanban
+         ════════════════════════════════════════════════════════ -->
+    <record id="view_helpigo_competitor_price_weekly_kanban" model="ir.ui.view">
+        <field name="name">helpigo.competitor.price.weekly.kanban</field>
+        <field name="model">helpigo.competitor.price.weekly</field>
+        <field name="arch" type="xml">
+            <kanban class="o_hg_competitor_kanban"
+                    create="false" edit="false" delete="false"
+                    records_draggable="false" quick_create="false">
+                <field name="product_int_id"/>
+                <field name="product_name"/>
+                <field name="start_time"/>
+                <field name="price_count"/>
+                <field name="min_price"/>
+                <field name="avg_price"/>
+                <field name="max_price"/>
+                <field name="our_price"/>
+                <field name="our_price_unit"/>
+                <field name="price_diff_pct"/>
+
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="hg_price_card">
+
+                            <!-- ── HEADER gradiente azul/violeta ── -->
+                            <div class="hg_price_card_header">
+                                <t t-if="record.product_int_id.raw_value">
+                                    <div class="hg_price_avatar_wrap"
+                                         t-att-title="record.product_name.value + ' (Click para ampliar)'"
+                                         t-attf-data-full-src="/web/image?model=product.product&amp;id={{record.product_int_id.raw_value}}&amp;field=image_1024">
+                                        <img t-attf-src="/web/image?model=product.product&amp;id={{record.product_int_id.raw_value}}&amp;field=image_256"
+                                             class="hg_price_avatar"
+                                             alt="Producto"
+                                             loading="lazy"/>
+                                        <div class="hg_price_avatar_zoom_hint">
+                                            <i class="fa fa-search-plus"/>
+                                        </div>
+                                    </div>
+                                </t>
+                                <t t-else="">
+                                    <div class="hg_price_avatar_placeholder">
+                                        <i class="fa fa-cube"/>
+                                    </div>
+                                </t>
+                                <div class="hg_price_title_block">
+                                    <div class="hg_price_product_name">
+                                        <t t-esc="record.product_name.value"/>
+                                    </div>
+                                    <div class="hg_price_week_badge">
+                                        <i class="fa fa-calendar-o"/>
+                                        <t t-esc="record.start_time.value"/>
+                                    </div>
+                                </div>
+                                <div class="hg_price_samples_pill">
+                                    <i class="fa fa-database"/>
+                                    <t t-esc="record.price_count.value"/>
+                                </div>
+                            </div>
+
+                            <!-- ── CUERPO ── -->
+                            <div class="hg_price_card_body">
+
+                                <!-- Tres tiles: Mínimo / Promedio / Máximo -->
+                                <div class="hg_price_tiles">
+                                    <t t-set="p_min" t-value="record.min_price.raw_value &gt; 0 ? ((record.our_price_unit.raw_value - record.min_price.raw_value) / record.min_price.raw_value * 100) : 0"/>
+                                    <t t-set="p_avg" t-value="record.avg_price.raw_value &gt; 0 ? ((record.our_price_unit.raw_value - record.avg_price.raw_value) / record.avg_price.raw_value * 100) : 0"/>
+                                    <t t-set="p_max" t-value="record.max_price.raw_value &gt; 0 ? ((record.our_price_unit.raw_value - record.max_price.raw_value) / record.max_price.raw_value * 100) : 0"/>
+                                    
+                                    <div class="hg_price_tile min">
+                                        <div t-attf-class="badge rounded-pill hg_price_tile_badge #{p_min &gt; 0 ? 'text-bg-danger' : (p_min &lt; 0 ? 'text-bg-success' : 'text-bg-secondary')}">
+                                            <t t-if="p_min &gt; 0">+</t><t t-esc="Math.round(p_min)"/>%
+                                        </div>
+                                        <div class="hg_price_tile_label">Mínimo</div>
+                                        <div class="hg_price_tile_value">
+                                            <t t-esc="record.min_price.value"/>
+                                        </div>
+                                    </div>
+                                    <div class="hg_price_tile avg">
+                                        <div t-attf-class="badge rounded-pill hg_price_tile_badge #{p_avg &gt; 0 ? 'text-bg-danger' : (p_avg &lt; 0 ? 'text-bg-success' : 'text-bg-secondary')}">
+                                            <t t-if="p_avg &gt; 0">+</t><t t-esc="Math.round(p_avg)"/>%
+                                        </div>
+                                        <div class="hg_price_tile_label">Promedio</div>
+                                        <div class="hg_price_tile_value">
+                                            <t t-esc="record.avg_price.value"/>
+                                        </div>
+                                    </div>
+                                    <div class="hg_price_tile max">
+                                        <div t-attf-class="badge rounded-pill hg_price_tile_badge #{p_max &gt; 0 ? 'text-bg-danger' : (p_max &lt; 0 ? 'text-bg-success' : 'text-bg-secondary')}">
+                                            <t t-if="p_max &gt; 0">+</t><t t-esc="Math.round(p_max)"/>%
+                                        </div>
+                                        <div class="hg_price_tile_label">Máximo</div>
+                                        <div class="hg_price_tile_value">
+                                            <t t-esc="record.max_price.value"/>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Barra de rango visual -->
+                                <div class="hg_price_range_wrap">
+                                    <div class="hg_price_range_label">
+                                        <i class="fa fa-sliders me-1"/>Rango competencia
+                                    </div>
+                                    <div class="hg_price_range_track">
+                                        <t t-set="rng" t-value="record.max_price.raw_value - record.min_price.raw_value"/>
+                                        <t t-set="raw_pct" t-value="rng &gt; 0 ? (record.our_price_unit.raw_value - record.min_price.raw_value) / rng * 100 : 50"/>
+                                        <t t-set="pct" t-value="raw_pct &lt; 0 ? 0 : (raw_pct &gt; 100 ? 100 : raw_pct)"/>
+                                        <div class="hg_price_range_marker" t-attf-style="left:#{pct}%"/>
+                                    </div>
+                                </div>
+
+                                 <!-- Nuestro precio + PVP/Und + % diferencia vs promedio + botón detalles -->
+                                <div class="hg_our_price_row">
+                                    <div>
+                                        <div class="hg_our_price_label">Nuestro Precio (Bulto)</div>
+                                        <div class="hg_our_price_value">
+                                            <t t-esc="record.our_price.value"/>
+                                        </div>
+                                        <div class="hg_our_price_label" style="margin-top:4px;">PVP / Unidad</div>
+                                        <div class="hg_our_price_value" style="font-size:1.05rem;color:#6366f1;">
+                                            <t t-esc="record.our_price_unit.value"/>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex flex-column align-items-end gap-1">
+                                        <!-- Badge % vs promedio -->
+                                        <t t-if="record.price_diff_pct.raw_value &lt; -1">
+                                            <span class="hg_cmp_badge cheaper">
+                                                <i class="fa fa-arrow-down"/>
+                                                <t t-esc="record.price_diff_pct.value"/>%
+                                            </span>
+                                        </t>
+                                        <t t-elif="record.price_diff_pct.raw_value > 1">
+                                            <span class="hg_cmp_badge pricier">
+                                                <i class="fa fa-arrow-up"/>
+                                                +<t t-esc="record.price_diff_pct.value"/>%
+                                            </span>
+                                        </t>
+                                        <t t-else="">
+                                            <span class="hg_cmp_badge same">
+                                                <i class="fa fa-minus"/> Similar
+                                            </span>
+                                        </t>
+                                        <!-- Botón ver detalle -->
+                                        <div class="d-flex gap-3 mt-1">
+                                            <button class="btn btn-link p-0 hg_detail_btn"
+                                                    name="action_open_pricelists" type="object"
+                                                    title="Ver reglas de listas de precio">
+                                                <i class="fa fa-money me-1"/>Listas
+                                            </button>
+                                            <button class="btn btn-link p-0 hg_detail_btn"
+                                                    name="action_open_details" type="object"
+                                                    title="Ver registros individuales">
+                                                <i class="fa fa-list-ul me-1"/>Detalle
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div><!-- /.hg_price_card_body -->
+                        </div><!-- /.hg_price_card -->
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- ════════════════════════════════════════════════════════
+         LIST VIEW — fallback con Many2one
+         ════════════════════════════════════════════════════════ -->
+    <record id="view_helpigo_competitor_price_weekly_list" model="ir.ui.view">
+        <field name="name">helpigo.competitor.price.weekly.list</field>
+        <field name="model">helpigo.competitor.price.weekly</field>
+        <field name="arch" type="xml">
+            <tree string="Precios de Competencia" create="false" edit="false" delete="false">
+                <field name="product_id"    string="Producto"/>
+                <field name="start_time"    string="Semana"/>
+                <field name="price_count"   string="Muestras"/>
+                <field name="min_price"     string="Mínimo"/>
+                <field name="avg_price"     string="Promedio"/>
+                <field name="max_price"     string="Máximo"/>
+                <field name="our_price"     string="Nuestro Precio (Bulto)"/>
+                <field name="our_price_unit" string="PVP / Unidad"/>
+                <field name="price_diff_pct" string="% vs Prom."/>
+
+            </tree>
+        </field>
+    </record>
+
+    <!-- ════════════════════════════════════════════════════════
+         WIZARD: Comparativa de Listas de Precios vs Competencia
+         ════════════════════════════════════════════════════════ -->
+    <record id="view_helpigo_competitor_pricelist_wizard_form" model="ir.ui.view">
+        <field name="name">helpigo.competitor.pricelist.wizard.form</field>
+        <field name="model">helpigo.competitor.pricelist.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Comparativa de Listas de Precios" create="false" edit="false">
+                <sheet>
+                    <!-- Header resumen del producto -->
+                    <div class="d-flex align-items-center gap-3 p-3 mb-3 rounded-3"
+                         style="background: linear-gradient(135deg, #f8faff 0%, #eef2ff 100%); border: 1px solid #e0e7ff;">
+                        <field name="product_image" widget="image"
+                               options="{'size': [64, 64]}" readonly="1" nolabel="1"/>
+                        <div class="flex-grow-1">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <h4 class="mb-0 text-primary fw-bold">
+                                    <field name="product_name" readonly="1"/>
+                                </h4>
+                                <span class="badge rounded-pill text-bg-light border px-2 py-1" style="font-size: 0.78rem;">
+                                    <i class="fa fa-percent me-1 text-muted"/>
+                                    <field name="tax_names" readonly="1"/>
+                                </span>
+                            </div>
+                            <div class="d-flex flex-wrap gap-2 text-muted" style="font-size: 0.84rem;">
+                                <span><i class="fa fa-cubes me-1"/>Empaque: <b><field name="x_unidades_x_empaque" readonly="1"/></b> unds</span>
+                                <span>&#8226;</span>
+                                <span>Base (Sin IVA): <b><field name="product_list_price_sin_iva" widget="monetary" readonly="1" options="{'currency_field': 'currency_id'}"/></b></span>
+                                <span>&#8226;</span>
+                                <span class="text-dark">Base (Con IVA): <b><field name="product_list_price_con_iva" widget="monetary" readonly="1" options="{'currency_field': 'currency_id'}"/></b></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Métricas de Competencia de la Semana (Precios de Anaquel) -->
+                    <div class="row g-2 mb-3">
+                        <div class="col-4">
+                            <div class="p-2 rounded text-center" style="background: #edfbf4; border: 1px solid #b8f0d4;">
+                                <div class="text-muted small fw-semibold">Mínimo Competencia</div>
+                                <div class="fs-5 fw-bold text-success">
+                                    <field name="min_price" widget="monetary" readonly="1" options="{'currency_field': 'currency_id'}"/>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="p-2 rounded text-center" style="background: #eef2ff; border: 1px solid #c7d2fe;">
+                                <div class="text-muted small fw-semibold">Promedio Competencia</div>
+                                <div class="fs-5 fw-bold text-primary">
+                                    <field name="avg_price" widget="monetary" readonly="1" options="{'currency_field': 'currency_id'}"/>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="p-2 rounded text-center" style="background: #fff1f0; border: 1px solid #ffc5c2;">
+                                <div class="text-muted small fw-semibold">Máximo Competencia</div>
+                                <div class="fs-5 fw-bold text-danger">
+                                    <field name="max_price" widget="monetary" readonly="1" options="{'currency_field': 'currency_id'}"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tabla de Listas de Precios y Diferenciales (Sin IVA y Con IVA) -->
+                    <field name="currency_id" invisible="1"/>
+                    <field name="line_ids" readonly="1">
+                        <tree create="false" edit="false" delete="false">
+                            <field name="pricelist_id" string="Lista de Precios"/>
+                            <field name="currency_id" column_invisible="1"/>
+                            <field name="price_bulto_sin_iva" string="Bulto (Sin IVA)" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                            <field name="price_bulto_con_iva" string="Bulto (Con IVA)" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                            <field name="price_unit_sin_iva" string="PVP/Und (Sin IVA)" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                            <field name="price_unit_con_iva" string="PVP/Und (Con IVA)" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                            <field name="diff_amount" string="Dif. ($)" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                            <field name="diff_pct" column_invisible="1"/>
+                            <field name="diff_pct_str" string="% vs Promedio" widget="badge"
+                                   decoration-success="diff_pct &lt; -1"
+                                   decoration-danger="diff_pct &gt; 1"
+                                   decoration-secondary="diff_pct &gt;= -1 and diff_pct &lt;= 1"/>
+                            <button name="action_open_pricelist_rules" type="object"
+                                    icon="fa-external-link" title="Ver reglas de esta lista"
+                                    class="btn btn-sm btn-link"/>
+                        </tree>
+                    </field>
+                </sheet>
+                <footer>
+                    <button string="Cerrar" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+
+    <!-- ════════════════════════════════════════════════════════
+         SEARCH VIEW
+         ════════════════════════════════════════════════════════ -->
+    <record id="view_helpigo_competitor_price_weekly_search" model="ir.ui.view">
+        <field name="name">helpigo.competitor.price.weekly.search</field>
+        <field name="model">helpigo.competitor.price.weekly</field>
+        <field name="arch" type="xml">
+            <search string="Buscar Precios de Competencia">
+                <field name="product_name" string="Producto"/>
+                <field name="product_id"   string="Producto (exacto)"/>
+                <filter string="Esta semana" name="this_week" domain="[('is_this_week', '=', True)]"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- ════════════════════════════════════════════════════════
+         WINDOW ACTION
+         ════════════════════════════════════════════════════════ -->
+    <record id="action_helpigo_competitor_price_weekly" model="ir.actions.act_window">
+        <field name="name">Precios de Competencia</field>
+        <field name="res_model">helpigo.competitor.price.weekly</field>
+        <field name="view_mode">kanban,tree</field>
+        <field name="search_view_id" ref="view_helpigo_competitor_price_weekly_search"/>
+        <field name="context">{"search_default_this_week": 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Aún no hay registros de precios de competencia.
+            </p>
+            <p>
+                Los datos aparecerán cuando los promotores registren precios
+                de la competencia en visitas completadas.
+            </p>
+        </field>
+    </record>
+
+    <!-- MENÚ -->
+    <menuitem id="menu_helpigo_competitor_price_weekly"
+              name="Precios Competencia"
+              parent="menu_helpigo_root"
+              sequence="30"
+              action="action_helpigo_competitor_price_weekly"/>
+</odoo>

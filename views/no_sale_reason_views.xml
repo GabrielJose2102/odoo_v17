@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ── List View ─────────────────────────────────────────────── -->
+    <record id="view_helpigo_no_sale_reason_list" model="ir.ui.view">
+        <field name="name">helpigo.no.sale.reason.list</field>
+        <field name="model">helpigo.no.sale.reason</field>
+        <field name="arch" type="xml">
+            <tree string="Motivos de No Venta"
+                  editable="bottom"
+                  default_order="sequence">
+                <field name="sequence" widget="handle"/>
+                <field name="name" string="Motivo"/>
+                <field name="company_id" optional="show" groups="base.group_multi_company"/>
+                <field name="visit_count" string="Visitas" readonly="1"/>
+                <field name="active" widget="toggle_button" optional="show"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- ── Form View ─────────────────────────────────────────────── -->
+    <record id="view_helpigo_no_sale_reason_form" model="ir.ui.view">
+        <field name="name">helpigo.no.sale.reason.form</field>
+        <field name="model">helpigo.no.sale.reason</field>
+        <field name="arch" type="xml">
+            <form string="Motivo de No Venta">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button class="oe_stat_button" type="object"
+                                name="action_view_visits"
+                                icon="fa-map-marker"
+                                invisible="visit_count == 0">
+                            <field name="visit_count" widget="statinfo" string="Visitas"/>
+                        </button>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="name" string="Motivo"/>
+                            <field name="sequence"/>
+                        </group>
+                        <group>
+                            <field name="active"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ── Search View ───────────────────────────────────────────── -->
+    <record id="view_helpigo_no_sale_reason_search" model="ir.ui.view">
+        <field name="name">helpigo.no.sale.reason.search</field>
+        <field name="model">helpigo.no.sale.reason</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" string="Motivo"/>
+                <separator/>
+                <filter string="Activos"   name="active"   domain="[('active','=',True)]"  />
+                <filter string="Archivados" name="archived" domain="[('active','=',False)]" />
+            </search>
+        </field>
+    </record>
+
+    <!-- ── Action ────────────────────────────────────────────────── -->
+    <record id="action_helpigo_no_sale_reason" model="ir.actions.act_window">
+        <field name="name">Motivos de No Venta</field>
+        <field name="res_model">helpigo.no.sale.reason</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="view_helpigo_no_sale_reason_search"/>
+        <field name="context">{"search_default_active": 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Crea tu primer motivo de no venta.
+            </p>
+            <p>
+                Estos motivos aparecerán en la app Helpigo cuando un vendedor
+                finalice una visita sin haber generado un pedido.
+            </p>
+        </field>
+    </record>
+
+    <!-- ── Menu item bajo Configuración ──────────────────────────── -->
+    <menuitem
+        id="menu_helpigo_no_sale_reasons"
+        name="Motivos de No Venta"
+        parent="menu_helpigo_config"
+        sequence="20"
+        action="action_helpigo_no_sale_reason"/>
+
+</odoo>

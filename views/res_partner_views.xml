@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ═══════════════════════════════════════════════════════════════════
+         HERENCIA: Ficha del Cliente (res.partner) - Tab de Contactos
+         ═══════════════════════════════════════════════════════════════════ -->
+    <record id="view_partner_form_inherit_helpigo_buyer" model="ir.ui.view">
+        <field name="name">res.partner.form.inherit.helpigo.contacts</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="priority">30</field>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Contactos" name="helpigo_contacts">
+                    <field name="buyer_ids">
+                        <tree editable="bottom" string="Contactos del Cliente">
+                            <field name="name" string="Nombre y Apellido"/>
+                            <field name="contact_type" string="Tipo de Contacto" widget="badge"
+                                   decoration-info="contact_type == 'buyer'"
+                                   decoration-success="contact_type == 'owner'"
+                                   decoration-warning="contact_type == 'boss'"
+                                   decoration-primary="contact_type == 'manager'"
+                                   decoration-muted="contact_type in ('finance', 'sales', 'other')"/>
+                            <field name="phone" string="Teléfono 1" widget="phone"/>
+                            <field name="phone2" string="Teléfono 2 / Móvil" widget="phone"/>
+                            <field name="email" string="Correo" widget="email"/>
+                            <field name="job_position" string="Cargo / Puesto" optional="show"/>
+                            <field name="active" widget="boolean_toggle" optional="hide"/>
+                            <button name="action_open_contact_form" type="object"
+                                    icon="fa-external-link"
+                                    title="Abrir ficha y pistas de seguimiento del contacto"
+                                    class="btn btn-sm btn-link text-primary"/>
+                        </tree>
+                        <form string="Contacto del Cliente">
+                            <sheet>
+                                <div class="oe_title">
+                                    <label for="name" string="Nombre del Contacto"/>
+                                    <h1 class="d-flex justify-content-between align-items-center">
+                                        <field name="name" placeholder="Ej. Juan Pérez"/>
+                                        <field name="active" widget="boolean_toggle"/>
+                                    </h1>
+                                </div>
+                                <group>
+                                    <group string="Clasificación">
+                                        <field name="contact_type"/>
+                                        <field name="job_position" placeholder="Ej. Gerente de Compras"/>
+                                        <field name="partner_id" options="{'no_create': True}"/>
+                                    </group>
+                                    <group string="Datos de Comunicación">
+                                        <field name="phone" widget="phone" placeholder="Ej. +58 412 1234567"/>
+                                        <field name="phone2" widget="phone" placeholder="Ej. +58 424 9876543"/>
+                                        <field name="email" widget="email" placeholder="Ej. contacto@empresa.com"/>
+                                    </group>
+                                </group>
+                                <notebook>
+                                    <page string="Notas / Observaciones" name="notes">
+                                        <field name="notes" placeholder="Horario preferido de atención, preferencias, detalles adicionales..."/>
+                                    </page>
+                                </notebook>
+                            </sheet>
+                            <!-- Pistas de auditoría, registro automático de cambios y seguimiento -->
+                            <chatter/>
+                        </form>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+         VISTA LISTA STANDALONE: helpigo.partner.buyer
+         ═══════════════════════════════════════════════════════════════════ -->
+    <record id="view_helpigo_partner_buyer_list" model="ir.ui.view">
+        <field name="name">helpigo.partner.buyer.list</field>
+        <field name="model">helpigo.partner.buyer</field>
+        <field name="arch" type="xml">
+            <tree string="Contactos de Clientes" default_order="name asc">
+                <field name="name"/>
+                <field name="partner_id" string="Cliente"/>
+                <field name="contact_type" widget="badge"
+                       decoration-info="contact_type == 'buyer'"
+                       decoration-success="contact_type == 'owner'"
+                       decoration-warning="contact_type == 'boss'"
+                       decoration-primary="contact_type == 'manager'"
+                       decoration-muted="contact_type in ('finance', 'sales', 'other')"/>
+                <field name="phone" widget="phone"/>
+                <field name="phone2" widget="phone"/>
+                <field name="email" widget="email"/>
+                <field name="job_position" optional="show"/>
+                <field name="active" widget="boolean_toggle" optional="hide"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+         VISTA FORMULARIO STANDALONE: helpigo.partner.buyer
+         ═══════════════════════════════════════════════════════════════════ -->
+    <record id="view_helpigo_partner_buyer_form" model="ir.ui.view">
+        <field name="name">helpigo.partner.buyer.form</field>
+        <field name="model">helpigo.partner.buyer</field>
+        <field name="arch" type="xml">
+            <form string="Contacto del Cliente">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name" string="Nombre del Contacto"/>
+                        <h1 class="d-flex justify-content-between align-items-center">
+                            <field name="name" placeholder="Ej. Juan Pérez"/>
+                            <field name="active" widget="boolean_toggle"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Clasificación">
+                            <field name="contact_type"/>
+                            <field name="job_position" placeholder="Ej. Gerente de Compras"/>
+                            <field name="partner_id" options="{'no_create': True}"/>
+                        </group>
+                        <group string="Datos de Comunicación">
+                            <field name="phone" widget="phone" placeholder="Ej. +58 412 1234567"/>
+                            <field name="phone2" widget="phone" placeholder="Ej. +58 424 9876543"/>
+                            <field name="email" widget="email" placeholder="Ej. contacto@empresa.com"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Notas / Observaciones" name="notes">
+                            <field name="notes" placeholder="Horario preferido de atención, preferencias, detalles adicionales..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <!-- Pistas del contacto: historial de cambios por mail.thread, notas y actividades -->
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+         VISTA BÚSQUEDA / FILTROS: helpigo.partner.buyer
+         ═══════════════════════════════════════════════════════════════════ -->
+    <record id="view_helpigo_partner_buyer_search" model="ir.ui.view">
+        <field name="name">helpigo.partner.buyer.search</field>
+        <field name="model">helpigo.partner.buyer</field>
+        <field name="arch" type="xml">
+            <search string="Buscar Contactos">
+                <field name="name" string="Nombre"/>
+                <field name="partner_id" string="Cliente"/>
+                <field name="phone" string="Teléfono" filter_domain="['|', ('phone', 'ilike', self), ('phone2', 'ilike', self)]"/>
+                <field name="email" string="Correo Electrónico"/>
+                <field name="job_position" string="Cargo / Puesto"/>
+                <separator/>
+                <filter string="Compradores" name="buyers" domain="[('contact_type', '=', 'buyer')]"/>
+                <filter string="Dueños" name="owners" domain="[('contact_type', '=', 'owner')]"/>
+                <filter string="Jefes / Encargados" name="bosses" domain="[('contact_type', '=', 'boss')]"/>
+                <filter string="Gerentes" name="managers" domain="[('contact_type', '=', 'manager')]"/>
+                <separator/>
+                <filter string="Archivados" name="inactive" domain="[('active', '=', False)]"/>
+                <group expand="0" string="Agrupar por">
+                    <filter string="Cliente" name="group_partner" context="{'group_by': 'partner_id'}"/>
+                    <filter string="Tipo de Contacto" name="group_type" context="{'group_by': 'contact_type'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+         ACCIÓN Y MENÚ: Contactos de Clientes
+         ═══════════════════════════════════════════════════════════════════ -->
+    <record id="action_helpigo_partner_buyer" model="ir.actions.act_window">
+        <field name="name">Contactos de Clientes</field>
+        <field name="res_model">helpigo.partner.buyer</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="view_helpigo_partner_buyer_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Registra el primer contacto de un cliente.
+            </p>
+            <p>
+                Puedes registrar compradores, dueños, gerentes o encargados para cada cliente,
+                manteniendo un historial completo de cambios y pistas de seguimiento.
+            </p>
+        </field>
+    </record>
+
+    <!-- Submenú en HelpiGo -->
+    <menuitem id="menu_helpigo_partner_buyer"
+              name="Contactos de Clientes"
+              parent="menu_helpigo_root"
+              sequence="25"
+              action="action_helpigo_partner_buyer"/>
+</odoo>

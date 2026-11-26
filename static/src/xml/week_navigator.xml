@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <!--
+        Extiende el ControlPanel nativo para inyectar la barra de navegación de semanas
+        SOLO cuando el modelo activo es helpigo.visit.
+
+        Odoo 18: el ControlPanel template se llama "web.ControlPanel".
+        Insertamos HgWeekNav justo dentro del div .o_control_panel,
+        al inicio (antes del resto del contenido).
+    -->
+    <t t-inherit="web.ControlPanel" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('o_control_panel_main')]" position="before">
+            <HgWeekNav t-if="showHgWeekNav" searchModel="env.searchModel"/>
+        </xpath>
+    </t>
+
+</templates>

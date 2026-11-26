@@ -1,0 +1,666 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Form View Principal de la Visita -->
+    <record id="view_helpigo_visit_form" model="ir.ui.view">
+        <field name="name">helpigo.visit.form</field>
+        <field name="model">helpigo.visit</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_revert_to_in_progress"
+                            string="↩ Revertir a En Curso"
+                            type="object"
+                            invisible="state != 'completed'"/>
+                    <button name="action_complete_visit"
+                            string="✔ Completar Visita"
+                            type="object"
+                            class="btn-primary"
+                            invisible="state == 'completed'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="in_progress,completed"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_map" type="object" class="oe_stat_button" icon="fa-map-marker" invisible="not latitude and not longitude">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">Ver en Mapa</span>
+                            </div>
+                        </button>
+                        <button name="action_view_shelf_arrangements" type="object" class="oe_stat_button" icon="fa-cubes">
+                            <field name="shelf_arrangement_count" widget="statinfo" string="Acomodos"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="partner_id" readonly="state == 'completed'"/>
+                            <field name="user_id" readonly="state == 'completed'"/>
+                        </group>
+                        <group>
+                            <field name="start_time" readonly="state == 'completed'"/>
+                            <field name="end_time" readonly="state == 'completed'"/>
+                        </group>
+                    </group>
+                    <!-- Motivo de No Venta: siempre visible, editable por supervisor -->
+                    <group string="Motivo de No Venta">
+                        <field name="no_sale_reason_id"
+                               options="{'no_create': True, 'no_edit': True}"
+                               readonly="state == 'completed' and not context.get('allow_completed_edit')"
+                               context="{'allow_completed_edit': True}"/>
+                        <field name="no_sale_reason_name"
+                               string="Motivo (registrado)"
+                               placeholder="Se llena automáticamente al guardar"
+                               readonly="state == 'completed' and not context.get('allow_completed_edit')"
+                               invisible="not no_sale_reason_name"/>
+                    </group>
+                    <group string="Geolocalización Fin">
+                        <group>
+                            <field name="latitude" readonly="state == 'completed'"/>
+                        </group>
+                        <group>
+                            <field name="longitude" readonly="state == 'completed'"/>
+                        </group>
+                    </group>
+                    <group string="Geolocalización Inicio">
+                        <group>
+                            <field name="start_latitude" readonly="state == 'completed'"/>
+                            <field name="start_distance_meters" readonly="state == 'completed'"/>
+                        </group>
+                        <group>
+                            <field name="start_longitude" readonly="state == 'completed'"/>
+                            <field name="distance_text" string="Ubicación vs Cliente" readonly="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Encuesta" name="survey">
+                            <field name="survey_answer_ids" readonly="state == 'completed'">
+                                <tree>
+                                    <field name="question_id"/>
+                                    <field name="short_answer" widget="html" string="Respuesta"/>
+                                    <field name="photo" widget="image" options="{'size': [50, 50], 'zoom': True}"/>
+                                </tree>
+                                <form string="Detalle de Respuesta">
+                                    <group>
+                                        <field name="question_id" readonly="1"/>
+                                    </group>
+                                    <separator string="Respuesta Recibida"/>
+                                    <field name="formatted_answer" widget="html" readonly="1" nolabel="1"/>
+                                </form>
+                            </field>
+                        </page>
+                        <page string="Inventario (Relevamiento)" name="inventory">
+                            <field name="inventory_count_ids" readonly="state == 'completed'">
+                                <tree editable="bottom">
+                                    <field name="product_id"/>
+                                    <field name="stock_count"/>
+                                    <field name="expiration_date"/>
+                                    <field name="photo" widget="image" options="{'size': [50, 50], 'zoom': True}" readonly="1"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Competencia" name="competitor">
+                            <field name="competitor_price_ids" readonly="state == 'completed'">
+                                <tree editable="bottom">
+                                    <field name="product_id"/>
+                                    <field name="competitor_id"/>
+                                    <field name="price"/>
+                                    <field name="photo" widget="image" options="{'size': [50, 50], 'zoom': True}" readonly="1"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Pedidos" name="orders">
+                            <field name="sale_order_ids" readonly="1">
+                                <tree>
+                                    <field name="name"/>
+                                    <field name="date_order"/>
+                                    <field name="amount_total"/>
+                                    <field name="state"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Cobros" name="payments">
+                            <field name="account_payment_ids" readonly="1">
+                                <tree>
+                                    <field name="name"/>
+                                    <field name="date"/>
+                                    <field name="amount"/>
+                                    <field name="state"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Acomodo de Anaqueles" name="shelf_arrangements">
+                            <field name="shelf_arrangement_ids" readonly="state == 'completed'">
+                                <tree>
+                                    <field name="start_time"/>
+                                    <field name="duration"/>
+                                    <field name="before_photo" widget="image" options="{'size': [50, 50], 'zoom': True}"/>
+                                    <field name="after_photo" widget="image" options="{'size': [50, 50], 'zoom': True}"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- List View Principal -->
+    <record id="view_helpigo_visit_list" model="ir.ui.view">
+        <field name="name">helpigo.visit.list</field>
+        <field name="model">helpigo.visit</field>
+        <field name="arch" type="xml">
+            <tree decoration-success="state=='completed'"
+                  decoration-info="state=='in_progress'">
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="user_id"/>
+                <field name="start_time"/>
+                <field name="distance_text" string="Ubicación vs Cliente" optional="show"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="total_sale_amount" widget="monetary" string="Monto Pedido" optional="show"/>
+                <field name="total_payment_amount" widget="monetary" string="Monto Cobro" optional="show"/>
+                <field name="state" widget="badge"
+                       decoration-success="state=='completed'"
+                       decoration-warning="state=='in_progress'"
+                       decoration-muted="state=='pending'"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- KANBAN: Visitas Ejecutadas agrupadas por dia de la semana -->
+    <record id="view_helpigo_visit_kanban" model="ir.ui.view">
+        <field name="name">helpigo.visit.kanban</field>
+        <field name="model">helpigo.visit</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="start_time:day" class="o_helpigo_visit_kanban"
+                    group_create="false">
+                <field name="id"/>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="user_id"/>
+                <field name="start_time"/>
+                <field name="end_time"/>
+                <field name="state"/>
+                <field name="start_latitude" optional="show"/>
+                <field name="start_longitude" optional="show"/>
+                <field name="start_distance_meters" optional="show"/>
+                <field name="latitude" optional="show"/>
+                <field name="longitude" optional="show"/>
+                <field name="survey_answer_ids"/>
+                <field name="inventory_count_ids"/>
+                <field name="competitor_price_ids"/>
+                <field name="shelf_arrangement_ids"/>
+                <field name="no_sale_reason_id"/>
+                <field name="no_sale_reason_name"/>
+                <!-- Campos para validación de geocerca y resultados comerciales -->
+                <field name="distance_meters"/>
+                <field name="distance_text"/>
+                <field name="is_at_partner"/>
+                <field name="total_sale_amount"/>
+                <field name="total_payment_amount"/>
+                <field name="sale_amount_str"/>
+                <field name="payment_amount_str"/>
+                <field name="has_sale"/>
+                <field name="has_payment"/>
+                <field name="currency_id"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="hg_visit_card">
+                            <div class="hg_visit_ref">
+                                <i class="fa fa-mobile"/> <t t-esc="record.name.value"/>
+                            </div>
+                            <div class="hg_visit_partner">
+                                <t t-esc="record.partner_id.value"/>
+                            </div>
+                            <div class="hg_visit_meta">
+                                <i class="fa fa-user"/>
+                                <t t-esc="record.user_id.value"/>
+                                <span>&#8226;</span>
+                                <i class="fa fa-clock-o"/>
+                                <t t-esc="record.start_time.value"/>
+                            </div>
+                            <div class="hg_visit_badges">
+                                <t t-if="record.survey_answer_ids.raw_value.length">
+                                    <span class="hg_badge hg_badge_survey">
+                                        <i class="fa fa-question-circle"/>
+                                        <t t-esc="record.survey_answer_ids.raw_value.length"/> Enc.
+                                    </span>
+                                </t>
+                                <t t-if="record.inventory_count_ids.raw_value.length">
+                                    <span class="hg_badge hg_badge_inv">
+                                        <i class="fa fa-cubes"/>
+                                        <t t-esc="record.inventory_count_ids.raw_value.length"/> Inv.
+                                    </span>
+                                </t>
+                                <t t-if="record.competitor_price_ids.raw_value.length">
+                                    <span class="hg_badge hg_badge_comp">
+                                        <i class="fa fa-tag"/>
+                                        <t t-esc="record.competitor_price_ids.raw_value.length"/> Comp.
+                                    </span>
+                                </t>
+                                <t t-if="record.shelf_arrangement_ids.raw_value.length">
+                                    <span class="hg_badge hg_badge_shelf">
+                                        <i class="fa fa-th-large"/>
+                                        <t t-esc="record.shelf_arrangement_ids.raw_value.length"/> Ana.
+                                    </span>
+                                </t>
+                                <!-- Badge de Ubicación vs Cliente (En el cliente / A X km del cliente) -->
+                                <t t-if="record.distance_text.raw_value">
+                                    <t t-if="record.is_at_partner.raw_value">
+                                        <span class="hg_badge hg_badge_at_partner" title="Visita realizada en la ubicación del cliente">
+                                            <i class="fa fa-check-circle"/> En el cliente
+                                        </span>
+                                    </t>
+                                    <t t-else="">
+                                        <span class="hg_badge hg_badge_far_partner" title="Ubicación de visita distante del cliente">
+                                            <i class="fa fa-map-marker"/> <t t-esc="record.distance_text.value"/>
+                                        </span>
+                                    </t>
+                                </t>
+                                <t t-elif="record.latitude.raw_value || record.start_latitude.raw_value">
+                                    <span class="hg_badge hg_badge_gps" title="GPS registrado pero cliente sin coordenadas configuradas">
+                                        <i class="fa fa-map-marker"/> GPS
+                                    </span>
+                                </t>
+
+                                <!-- ═══ RESULTADO COMERCIAL: PEDIDO / COBRANZA / NO VENTA ═══ -->
+                                <!-- Pedido / Venta realizada -->
+                                <t t-if="record.has_sale.raw_value">
+                                    <span class="hg_badge hg_badge_sale" title="Pedido de venta registrado en esta visita">
+                                        <i class="fa fa-shopping-cart"/> Pedido: <t t-esc="record.sale_amount_str.value || record.total_sale_amount.value"/>
+                                    </span>
+                                </t>
+
+                                <!-- Cobranza realizada -->
+                                <t t-if="record.has_payment.raw_value">
+                                    <span class="hg_badge hg_badge_payment" title="Cobranza registrada en esta visita">
+                                        <i class="fa fa-money"/> Cobro: <t t-esc="record.payment_amount_str.value || record.total_payment_amount.value"/>
+                                    </span>
+                                </t>
+
+                                <!-- Motivo de No Venta (solo cuando no hubo venta y se registró motivo) -->
+                                <t t-if="!record.has_sale.raw_value &amp;&amp; record.no_sale_reason_id.raw_value">
+                                    <span class="hg_badge hg_badge_no_sale" title="Motivo de No Venta registrado">
+                                        <i class="fa fa-times-circle"/>
+                                        <t t-esc="record.no_sale_reason_name.value || record.no_sale_reason_id.value"/>
+                                    </span>
+                                </t>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+
+    <!-- SEARCH: filtros y agrupadores de visitas ejecutadas -->
+    <record id="view_helpigo_visit_search" model="ir.ui.view">
+        <field name="name">helpigo.visit.search</field>
+        <field name="model">helpigo.visit</field>
+        <field name="arch" type="xml">
+            <search string="Buscar Visitas">
+                <field name="partner_id" string="Cliente"/>
+                <field name="user_id" string="Vendedor"/>
+                <field name="name" string="Referencia"/>
+                <!-- ── Filtros de semana ───────────────────────────── -->
+                <separator/>
+                <filter string="Esta semana" name="this_week" domain="[('is_this_week', '=', True)]"/>
+                <!-- ── Filtros de estado ──────────────────────────── -->
+                <separator/>
+                <filter string="Completadas" name="completed" domain="[('state','=','completed')]"/>
+                <filter string="En Curso"    name="in_progress" domain="[('state','=','in_progress')]"/>
+                <filter string="Pendientes"  name="pending" domain="[('state','=','pending')]"/>
+                <!-- ── Filtros de geocerca y resultados comerciales ─── -->
+                <separator/>
+                <filter string="En el Cliente" name="at_partner" domain="[('is_at_partner', '=', True)]"/>
+                <filter string="Fuera del Cliente" name="far_partner" domain="[('is_at_partner', '=', False), ('distance_text', '!=', False)]"/>
+                <separator/>
+                <filter string="Con Venta (Pedido)" name="with_sale" domain="[('has_sale', '=', True)]"/>
+                <filter string="Con Cobranza" name="with_payment" domain="[('has_payment', '=', True)]"/>
+                <filter string="Con Motivo No Venta" name="with_no_sale" domain="[('no_sale_reason_id', '!=', False)]"/>
+                <!-- ── Agrupadores ───────────────────────────────── -->
+                <group expand="0" string="Agrupar por">
+                    <filter string="Dia"       name="group_day"     context="{'group_by': 'start_time:day'}"/>
+                    <filter string="Semana"    name="group_week"    context="{'group_by': 'start_time:week'}"/>
+                    <filter string="Vendedor"  name="group_user"    context="{'group_by': 'user_id'}"/>
+                    <filter string="Cliente"   name="group_partner" context="{'group_by': 'partner_id'}"/>
+                    <filter string="Estado"    name="group_state"   context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+
+    <!-- Map View Principal -->
+    <record id="view_helpigo_visit_map" model="ir.ui.view">
+        <field name="name">helpigo.visit.map</field>
+        <field name="model">helpigo.visit</field>
+        <field name="arch" type="xml">
+            <map res_partner="partner_id" routing="true">
+                <field name="partner_id" string="Cliente"/>
+            </map>
+        </field>
+    </record>
+
+    <!-- Form View para Acomodo de Anaqueles -->
+    <record id="view_helpigo_shelf_arrangement_form" model="ir.ui.view">
+        <field name="name">helpigo.shelf.arrangement.form</field>
+        <field name="model">helpigo.shelf.arrangement</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <field name="visit_state" invisible="1"/>
+                    <group>
+                        <group>
+                            <field name="visit_id" readonly="visit_state == 'completed'"/>
+                            <field name="partner_id" readonly="visit_state == 'completed'"/>
+                            <field name="user_id" readonly="visit_state == 'completed'"/>
+                        </group>
+                        <group>
+                            <field name="start_time" readonly="visit_state == 'completed'"/>
+                            <field name="end_time" readonly="visit_state == 'completed'"/>
+                            <field name="duration" readonly="visit_state == 'completed'"/>
+                        </group>
+                    </group>
+                    <group string="Fotografías del Anaquel">
+                        <group>
+                            <field name="before_photo" widget="image" options="{'size': [300, 300], 'zoom': True}" string="Antes" readonly="visit_state == 'completed'"/>
+                        </group>
+                        <group>
+                            <field name="after_photo" widget="image" options="{'size': [300, 300], 'zoom': True}" string="Después" readonly="visit_state == 'completed'"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- List View para Acomodo de Anaqueles -->
+    <record id="view_helpigo_shelf_arrangement_list" model="ir.ui.view">
+        <field name="name">helpigo.shelf.arrangement.list</field>
+        <field name="model">helpigo.shelf.arrangement</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="visit_id"/>
+                <field name="partner_id"/>
+                <field name="user_id"/>
+                <field name="start_time"/>
+                <field name="duration"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- ════════════════════════════════════════════════════════
+         KANBAN VIEW — Acomodos de Anaquel
+         ════════════════════════════════════════════════════════ -->
+    <record id="view_helpigo_shelf_arrangement_kanban" model="ir.ui.view">
+        <field name="name">helpigo.shelf.arrangement.kanban</field>
+        <field name="model">helpigo.shelf.arrangement</field>
+        <field name="arch" type="xml">
+            <kanban class="o_hg_shelf_kanban" create="false" edit="false" delete="false">
+                <field name="partner_id"/>
+                <field name="user_id"/>
+                <field name="start_time"/>
+                <field name="end_time"/>
+                <field name="duration"/>
+                <field name="visit_state"/>
+                <field name="before_photo"/>
+                <field name="after_photo"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="hg_shelf_card">
+                            <!-- Header: Partner & Time -->
+                            <div class="hg_shelf_header">
+                                <div class="hg_shelf_partner">
+                                    <t t-esc="record.partner_id.value"/>
+                                </div>
+                                <div class="hg_shelf_meta">
+                                    <i class="fa fa-clock-o me-1"/>
+                                    <t t-esc="record.start_time.value"/>
+                                </div>
+                            </div>
+                            <!-- Body: Photos Before/After -->
+                            <div class="hg_shelf_photos">
+                                <div class="hg_shelf_photo_col">
+                                    <div class="hg_shelf_photo_label">Antes</div>
+                                    <div class="hg_shelf_photo_wrapper">
+                                        <field name="before_photo" widget="image" options="{'zoom': true}"/>
+                                    </div>
+                                </div>
+                                <div class="hg_shelf_photo_col">
+                                    <div class="hg_shelf_photo_label">Después</div>
+                                    <div class="hg_shelf_photo_wrapper">
+                                        <field name="after_photo" widget="image" options="{'zoom': true}"/>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Footer: User & Duration -->
+                            <div class="hg_shelf_footer">
+                                <div class="hg_shelf_user">
+                                    <img t-attf-src="/web/image?model=res.users&amp;field=avatar_128&amp;id={{record.user_id.raw_value}}"
+                                         class="hg_user_avatar_small" alt="Promotor"/>
+                                    <span><t t-esc="record.user_id.value"/></span>
+                                </div>
+                                <div class="hg_shelf_duration">
+                                    <i class="fa fa-hourglass-half me-1"/>
+                                    <t t-esc="record.duration.value"/> s
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Accion y Menus -->
+    <record id="action_helpigo_visit" model="ir.actions.act_window">
+        <field name="name">Ejecucion de Visitas</field>
+        <field name="res_model">helpigo.visit</field>
+        <field name="view_mode">kanban,tree,map,form</field>
+        <field name="search_view_id" ref="view_helpigo_visit_search"/>
+        <!-- Solo agrupado por dia por defecto; el navegador de semanas controla el filtro de fechas -->
+        <field name="context">{"search_default_group_day": 1, "search_default_this_week": 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No hay visitas registradas.
+            </p>
+            <p>Las visitas se crean automaticamente desde la aplicacion movil Helpigo.</p>
+        </field>
+    </record>
+
+    <record id="action_helpigo_shelf_arrangement" model="ir.actions.act_window">
+        <field name="name">Acomodo de Anaqueles</field>
+        <field name="res_model">helpigo.shelf.arrangement</field>
+        <field name="view_mode">kanban,tree,form</field>
+    </record>
+
+    <!-- MENÚS PRINCIPALES -->
+    <menuitem id="menu_helpigo_root" name="HelpiGo" web_icon="visitas,static/description/icon.png" sequence="10"/>
+    
+    <!-- Menú Operaciones -->
+    <menuitem id="menu_helpigo_visits" name="Visitas" parent="menu_helpigo_root" sequence="10" action="action_helpigo_visit"/>
+    <menuitem id="menu_helpigo_arrangements" name="Acomodos de Anaquel" parent="menu_helpigo_root" sequence="20" action="action_helpigo_shelf_arrangement"/>
+
+    <!-- Menú Configuración -->
+    <menuitem id="menu_helpigo_config" name="Configuración" parent="menu_helpigo_root" sequence="100"/>
+    
+    <!-- Form View para Preguntas de Encuesta -->
+    <record id="view_helpigo_visit_survey_question_form" model="ir.ui.view">
+        <field name="name">helpigo.visit.survey.question.form</field>
+        <field name="model">helpigo.visit.survey.question</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="question_type"/>
+                            <field name="active"/>
+                        </group>
+                        <group>
+                            <field name="is_required"/>
+                            <field name="allow_photo"/>
+                            <field name="allow_quantity" invisible="question_type != 'multiple_choice'"/>
+                            <field name="allow_extra_field"/>
+                        </group>
+                    </group>
+                    <group string="Opciones JSON" invisible="question_type not in ('single_choice', 'multiple_choice')">
+                        <field name="options" nolabel="1" placeholder='["Opción 1", "Opción 2"]'/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_helpigo_questions" model="ir.actions.act_window">
+        <field name="name">Preguntas de Encuesta</field>
+        <field name="res_model">helpigo.visit.survey.question</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_helpigo_questions" name="Preguntas de Visita" parent="menu_helpigo_config" sequence="10" action="action_helpigo_questions"/>
+
+    <!-- Herencia en Vista de Pedidos de Venta -->
+    <record id="view_order_form_inherit_helpigo" model="ir.ui.view">
+        <field name="name">sale.order.form.inherit.helpigo</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="helpigo_visit_id" options="{'no_create': True}"/>
+                <field name="helpigo_latitude" invisible="not helpigo_visit_id"/>
+                <field name="helpigo_longitude" invisible="not helpigo_visit_id"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Herencia en Vista de Cobros -->
+    <record id="view_account_payment_form_inherit_helpigo" model="ir.ui.view">
+        <field name="name">account.payment.form.inherit.helpigo</field>
+        <field name="model">account.payment</field>
+        <field name="inherit_id" ref="account.view_account_payment_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="helpigo_visit_id" options="{'no_create': True}"/>
+                <field name="helpigo_latitude" invisible="not helpigo_visit_id"/>
+                <field name="helpigo_longitude" invisible="not helpigo_visit_id"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Herencia en Vista de Contactos / Clientes (res.partner) -->
+    <record id="view_partner_form_inherit_helpigo" model="ir.ui.view">
+        <field name="name">res.partner.form.inherit.helpigo</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <!-- Botón inteligente de Visitas en el button_box (primero) -->
+            <xpath expr="//div[@name='button_box']/button[1]" position="before">
+                <button name="action_view_visits" type="object"
+                        class="oe_stat_button" icon="fa-map-marker"
+                        groups="base.group_user">
+                    <field name="helpigo_visit_count" widget="statinfo" string="Visitas"/>
+                </button>
+            </xpath>
+            <!-- Promotores Helpigo debajo del Vendedor nativo -->
+            <xpath expr="//field[@name='user_id']" position="after">
+                <field name="helpigo_promotor_ids" widget="many2many_tags" options="{'no_create': True}" placeholder="Asignar promotores (Helpigo)..."/>
+            </xpath>
+            <!-- Coordenadas GPS Helpigo: fuente de verdad protegida de web_map -->
+            <xpath expr="//field[@name='partner_longitude']" position="after">
+                <separator string="Coordenadas GPS (Helpigo — Protegidas)"/>
+                <group col="2">
+                    <field name="helpigo_geo_lat"
+                           string="Latitud GPS (Helpigo)"
+                           help="Fuente de verdad para la latitud. Si tiene valor, se restaura automáticamente aunque web_map la resetee al cambiar la dirección."/>
+                    <field name="helpigo_geo_lng"
+                           string="Longitud GPS (Helpigo)"
+                           help="Fuente de verdad para la longitud. Si tiene valor, se restaura automáticamente aunque web_map la resetee al cambiar la dirección."/>
+                </group>
+                <!-- Botón para limpiar toda la geolocalización -->
+                <div class="mt-2 mb-2">
+                    <button name="action_clear_geolocation" type="object"
+                            class="btn btn-secondary"
+                            icon="fa-eraser"
+                            confirm="¿Borrar TODA la geolocalización de este cliente? (coordenadas nativas + respaldo Helpigo)"
+                            confirm_title="Limpiar Geolocalización"
+                            confirm_confirm="Sí, limpiar"
+                            confirm_cancel="Cancelar">
+                        Limpiar Geolocalización
+                    </button>
+                </div>
+            </xpath>
+
+        </field>
+    </record>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+         Herencia en Ficha de Producto (product.template)
+         Agrega el campo "Unidades x Empaque" en el tab Inventario.
+         ═══════════════════════════════════════════════════════════════════ -->
+    <record id="view_product_template_form_inherit_helpigo" model="ir.ui.view">
+        <field name="name">product.template.form.inherit.helpigo</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_form_view"/>
+        <field name="arch" type="xml">
+            <!-- Inyectamos el campo al inicio del tab Inventario -->
+            <xpath expr="//page[@name='inventory']" position="inside">
+                <group string="Helpigo — Empaque" col="4">
+                    <field name="x_unidades_x_empaque"
+                           string="Unidades x Empaque"
+                           widget="integer"
+                           help="Cantidad de piezas individuales que contiene un bulto/empaque. Usado por la app Helpigo para comparar PVP por pieza vs. competencia."/>
+                </group>
+            </xpath>
+        </field>
+
+    </record>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+         Fecha de confirmación en Pedido de Venta
+         Muestra helpigo_confirmed_at junto a date_order para auditoría.
+         ═══════════════════════════════════════════════════════════════════ -->
+    <record id="view_sale_order_form_confirmed_at" model="ir.ui.view">
+        <field name="name">sale.order.form.helpigo.confirmed_at</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <!-- Insertar después del campo date_order (Fecha del pedido) -->
+            <xpath expr="//field[@name='date_order']" position="after">
+                <field name="helpigo_confirmed_at"
+                       string="Confirmado el"
+                       readonly="1"
+                       invisible="not helpigo_confirmed_at"
+                       widget="datetime"
+                       help="Fecha y hora en que el pedido fue confirmado por última vez por Helpigo."/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+         Fecha de saldo cero en Factura (account.move)
+         Muestra helpigo_paid_at en el formulario de factura para auditoría.
+         ═══════════════════════════════════════════════════════════════════ -->
+    <record id="view_account_move_form_paid_at" model="ir.ui.view">
+        <field name="name">account.move.form.helpigo.paid_at</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <!-- Insertar después del campo invoice_date_due (Fecha de vencimiento) -->
+            <xpath expr="//field[@name='invoice_date_due']" position="after">
+                <field name="helpigo_paid_at"
+                       string="Saldo cero el"
+                       readonly="1"
+                       invisible="not helpigo_paid_at"
+                       widget="datetime"
+                       help="Fecha y hora en que el saldo de la factura llegó a cero por última vez."/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>
+

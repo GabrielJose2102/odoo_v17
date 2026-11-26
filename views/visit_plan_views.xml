@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ================================================================
+         VISTAS DE PLAN DE VISITAS (helpigo.visit.plan)
+         ================================================================ -->
+
+    <!-- KANBAN: vista principal de planes por dia de la semana -->
+    <record id="view_helpigo_visit_plan_kanban" model="ir.ui.view">
+        <field name="name">helpigo.visit.plan.kanban</field>
+        <field name="model">helpigo.visit.plan</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="day_of_week" class="o_helpigo_plan_kanban"
+                    group_create="false" records_draggable="true">
+                <field name="id"/>
+                <field name="partner_id"/>
+                <field name="user_id"/>
+                <field name="day_of_week"/>
+                <field name="day_of_week_name"/>
+                <field name="sequence"/>
+                <field name="visit_count"/>
+                <field name="last_visit_date"/>
+                <field name="last_visit_state"/>
+                <field name="active"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="hg_plan_card">
+                            <!-- Avatar + nombre cliente -->
+                            <div class="hg_plan_card_header">
+                                <img t-att-src="'/web/image?model=res.partner&amp;id=' + record.partner_id.raw_value + '&amp;field=image_128'"
+                                     class="hg_plan_avatar" alt="Cliente"/>
+                                <div class="hg_plan_info">
+                                    <strong class="hg_plan_partner">
+                                        <t t-esc="record.partner_id.value"/>
+                                    </strong>
+                                    <span class="hg_plan_user">
+                                        <i class="fa fa-user-circle-o"/> <t t-esc="record.user_id.value"/>
+                                    </span>
+                                </div>
+                            </div>
+
+                            <!-- Stats row -->
+                            <div class="hg_plan_stats">
+                                <div class="hg_stat_pill hg_pill_visits">
+                                    <i class="fa fa-check-circle"/>
+                                    <t t-esc="record.visit_count.value"/> visitas
+                                </div>
+                                <t t-if="record.last_visit_state.value">
+                                    <div t-attf-class="hg_stat_pill hg_pill_state hg_state_#{record.last_visit_state.value}">
+                                        <t t-if="record.last_visit_state.value == 'completed'">
+                                            <i class="fa fa-check"/> Completada
+                                        </t>
+                                        <t t-elif="record.last_visit_state.value == 'in_progress'">
+                                            <i class="fa fa-spinner"/> En Curso
+                                        </t>
+                                        <t t-else="">
+                                            <i class="fa fa-clock-o"/> Pendiente
+                                        </t>
+                                    </div>
+                                </t>
+                                <t t-else="">
+                                    <div class="hg_stat_pill hg_pill_novisit">
+                                        <i class="fa fa-ban"/> Sin visitas
+                                    </div>
+                                </t>
+                            </div>
+
+                            <!-- Ultima visita -->
+                            <t t-if="record.last_visit_date.value">
+                                <div class="hg_plan_last_visit">
+                                    <i class="fa fa-calendar"/> Ult. visita:
+                                    <span><t t-esc="record.last_visit_date.value"/></span>
+                                </div>
+                            </t>
+
+                            <!-- Orden en ruta -->
+                            <div class="hg_plan_footer">
+                                <span class="hg_plan_seq">
+                                    <i class="fa fa-sort-numeric-asc"/> Ruta #<t t-esc="record.sequence.value"/>
+                                </span>
+                                <button name="action_view_visits" type="object"
+                                        class="hg_btn_see_visits btn btn-sm">
+                                    <i class="fa fa-eye"/> Ver Visitas
+                                </button>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- LIST: vista de tabla de planes -->
+    <record id="view_helpigo_visit_plan_list" model="ir.ui.view">
+        <field name="name">helpigo.visit.plan.list</field>
+        <field name="model">helpigo.visit.plan</field>
+        <field name="arch" type="xml">
+            <tree string="Planes de Visita" decoration-muted="not active"
+                  default_order="day_of_week, sequence">
+                <field name="sequence" widget="handle"/>
+                <field name="day_of_week_name" string="Dia"/>
+                <field name="user_id" string="Vendedor"/>
+                <field name="partner_id" string="Cliente"/>
+                <field name="visit_count" string="Visitas"/>
+                <field name="last_visit_date" string="Ultima Visita"/>
+                <field name="last_visit_state" string="Ultimo Estado"
+                       decoration-success="last_visit_state == 'completed'"
+                       decoration-warning="last_visit_state == 'in_progress'"
+                       decoration-muted="not last_visit_state"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="active" invisible="1"/>
+                <button name="action_view_visits" type="object"
+                        string="Ver Visitas" icon="fa-eye" class="btn-sm"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- FORM: formulario de plan -->
+    <record id="view_helpigo_visit_plan_form" model="ir.ui.view">
+        <field name="name">helpigo.visit.plan.form</field>
+        <field name="model">helpigo.visit.plan</field>
+        <field name="arch" type="xml">
+            <form string="Plan de Visita">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_visits" type="object"
+                                class="oe_stat_button" icon="fa-map-marker">
+                            <field name="visit_count" widget="statinfo" string="Visitas"/>
+                        </button>
+                    </div>
+                    <group>
+                        <group string="Asignacion">
+                            <field name="user_id"/>
+                            <field name="partner_id"
+                                   domain="[('customer_rank', '&gt;', 0), ('user_id', '=', user_id)] if user_id else [('customer_rank', '&gt;', 0)]"
+                                   context="{'default_user_id': user_id}"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                        <group string="Planificacion">
+                            <field name="day_of_week"/>
+                            <field name="sequence"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                    <group string="Estadisticas de Ejecucion" invisible="visit_count == 0">
+                        <group>
+                            <field name="last_visit_date" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="last_visit_state" readonly="1"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- SEARCH: filtros y agrupadores -->
+    <record id="view_helpigo_visit_plan_search" model="ir.ui.view">
+        <field name="name">helpigo.visit.plan.search</field>
+        <field name="model">helpigo.visit.plan</field>
+        <field name="arch" type="xml">
+            <search string="Buscar Planes">
+                <field name="partner_id" string="Cliente"/>
+                <field name="user_id" string="Vendedor"/>
+                <filter string="Lunes"     name="lunes"     domain="[('day_of_week','=','1')]"/>
+                <filter string="Martes"    name="martes"    domain="[('day_of_week','=','2')]"/>
+                <filter string="Miercoles" name="miercoles" domain="[('day_of_week','=','3')]"/>
+                <filter string="Jueves"    name="jueves"    domain="[('day_of_week','=','4')]"/>
+                <filter string="Viernes"   name="viernes"   domain="[('day_of_week','=','5')]"/>
+                <filter string="Sabado"    name="sabado"    domain="[('day_of_week','=','6')]"/>
+                <separator/>
+                <filter string="Archivados" name="inactive" domain="[('active','=',False)]"/>
+                <group expand="0" string="Agrupar por">
+                    <filter string="Dia"        name="group_day"     context="{'group_by': 'day_of_week'}"/>
+                    <filter string="Vendedor"   name="group_user"    context="{'group_by': 'user_id'}"/>
+                    <filter string="Cliente"    name="group_partner"  context="{'group_by': 'partner_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- ACTION -->
+    <record id="action_helpigo_visit_plan" model="ir.actions.act_window">
+        <field name="name">Rutas de Visita</field>
+        <field name="res_model">helpigo.visit.plan</field>
+        <field name="view_mode">kanban,tree,form</field>
+        <field name="search_view_id" ref="view_helpigo_visit_plan_search"/>
+        <field name="context">{"search_default_group_day": 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No hay planes de visita registrados.
+            </p>
+            <p>Define la ruta semanal de cada vendedor asignando clientes por dia.</p>
+        </field>
+    </record>
+
+    <!-- MENU -->
+    <menuitem id="menu_helpigo_visit_plans"
+              name="Rutas de Visita"
+              parent="menu_helpigo_root"
+              sequence="5"
+              action="action_helpigo_visit_plan"/>
+
+</odoo>

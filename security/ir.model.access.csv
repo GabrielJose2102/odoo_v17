@@ -1,0 +1,17 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_helpigo_visit,helpigo.visit,model_helpigo_visit,base.group_user,1,1,1,1
+access_helpigo_visit_plan_user,helpigo.visit.plan.user,model_helpigo_visit_plan,base.group_user,1,1,1,0
+access_helpigo_visit_plan_manager,helpigo.visit.plan.manager,model_helpigo_visit_plan,base.group_erp_manager,1,1,1,1
+access_helpigo_visit_survey_question,helpigo.visit.survey.question,model_helpigo_visit_survey_question,base.group_user,1,1,1,1
+access_helpigo_visit_survey_answer,helpigo.visit.survey.answer,model_helpigo_visit_survey_answer,base.group_user,1,1,1,1
+access_helpigo_visit_inventory_count,helpigo.visit.inventory.count,model_helpigo_visit_inventory_count,base.group_user,1,1,1,1
+access_helpigo_competitor_brand,helpigo.competitor.brand,model_helpigo_competitor_brand,base.group_user,1,1,1,1
+access_helpigo_visit_competitor_price,helpigo.visit.competitor.price,model_helpigo_visit_competitor_price,base.group_user,1,1,1,1
+access_helpigo_shelf_arrangement,helpigo.shelf.arrangement,model_helpigo_shelf_arrangement,base.group_user,1,1,1,1
+access_helpigo_no_sale_reason_user,helpigo.no.sale.reason.user,model_helpigo_no_sale_reason,base.group_user,1,0,0,0
+access_helpigo_no_sale_reason_manager,helpigo.no.sale.reason.manager,model_helpigo_no_sale_reason,base.group_erp_manager,1,1,1,1
+access_helpigo_competitor_price_weekly,helpigo.competitor.price.weekly,model_helpigo_competitor_price_weekly,base.group_user,1,0,0,0
+access_helpigo_partner_buyer,helpigo.partner.buyer,model_helpigo_partner_buyer,base.group_user,1,1,1,1
+access_helpigo_competitor_pricelist_wizard,helpigo.competitor.pricelist.wizard,model_helpigo_competitor_pricelist_wizard,base.group_user,1,1,1,1
+access_helpigo_competitor_pricelist_wizard_line,helpigo.competitor.pricelist.wizard.line,model_helpigo_competitor_pricelist_wizard_line,base.group_user,1,1,1,1
+
